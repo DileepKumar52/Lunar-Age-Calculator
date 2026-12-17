@@ -1,78 +1,23 @@
----
-import '../styles/global.css';
-import Header from '../components/Header.astro';
-import Footer from '../components/Footer.astro';
-
-interface Props {
-  title: string;
-  description: string;
-  canonicalPath?: string;
-  structuredData?: Record<string, unknown> | Array<Record<string, unknown>>;
-  noindex?: boolean;
-}
-
-const {
-  title,
-  description,
-  canonicalPath = Astro.url.pathname,
-  structuredData,
-  noindex = false,
-} = Astro.props;
-
-const siteOrigin = 'https://chineselunaragecalculator.com';
-const normalizedPath = canonicalPath === '/' ? '/' : canonicalPath.replace(/\/+$/, '');
-const canonicalUrl = `${siteOrigin}${normalizedPath}`;
----
-
 <!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#faf9f6" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <link rel="icon" href="/favicon.ico" />
-    <title>{title}</title>
-    <meta name="description" content={description} />
-    {noindex ? (
-      <meta name="robots" content="noindex, nofollow" />
-    ) : (
-      <link rel="canonical" href={canonicalUrl} />
-    )}
-
-    <meta property="og:site_name" content="Chinese Lunar Age Calculator" />
-    <meta property="og:type" content="website" />
-    <meta property="og:title" content={title} />
-    <meta property="og:description" content={description} />
-    {!noindex && <meta property="og:url" content={canonicalUrl} />}
-
-    <meta name="twitter:card" content="summary" />
-    <meta name="twitter:title" content={title} />
-    <meta name="twitter:description" content={description} />
-
-    {
-      structuredData && (
-        <script
-          type="application/ld+json"
-          set:html={JSON.stringify(structuredData)}
-        />
-      )
-    }
-  </head>
-  <body class="min-h-screen flex flex-col bg-canvas text-ink">
-    <a
-      href="#main-content"
-      class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:rounded-md focus:bg-seal focus:px-4 focus:py-2 focus:text-sm focus:font-medium focus:text-white focus:shadow-lg"
-    >
-      Skip to main content
-    </a>
-
-    <Header currentPath={Astro.url.pathname} />
-
-    <main id="main-content" class="flex-1">
-      <slot />
-    </main>
-
-    <Footer />
-  </body>
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width" />
+		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+		<link rel="icon" href="/favicon.ico" />
+		<meta name="generator" content={Astro.generator} />
+		<title>Astro Basics</title>
+	</head>
+	<body>
+		<slot />
+	</body>
 </html>
+
+<style>
+	html,
+	body {
+		margin: 0;
+		width: 100%;
+		height: 100%;
+	}
+</style>
