@@ -1,0 +1,111 @@
+---
+import Layout from '../layouts/Layout.astro';
+
+const faqs = [
+  {
+    question: 'Why is my Chinese lunar age 1 or 2 years older than my Western age?',
+    answer:
+      'Two rules create the difference: first, traditional Chinese age reckoning counts a newborn as 1 year old at birth (rather than 0). Second, everyone gains a year on Chinese New Year instead of on their personal birthday. Before your birthday in a given year—or if you were born just before Chinese New Year—your lunar age can be 2 years higher than your Western age; otherwise, it is 1 year higher.',
+  },
+  {
+    question: 'Does my lunar age increase on my birthday or on Chinese New Year?',
+    answer:
+      'In traditional Chinese lunar age (虚岁 / Xūsuì), your age increases by 1 on Chinese New Year (the first day of the first lunar month), not on your individual birthday.',
+  },
+  {
+    question: 'What happens if a baby is born the day before Chinese New Year?',
+    answer:
+      'A baby born on Lunar New Year’s Eve is 1 year old at birth and turns 2 years old the very next day on Chinese New Year. That is why checking the exact Chinese New Year boundary for your birth year is essential.',
+  },
+  {
+    question: 'Why does the calculator ask for my Gregorian birth date?',
+    answer:
+      'Most official birth records use the Gregorian (solar) calendar. Our Chinese Lunar Age Calculator converts your Gregorian birth date to the Chinese lunisolar calendar using astronomical rules via lunar-javascript, then computes your Xūsuì age.',
+  },
+  {
+    question: 'Do Chinese leap months affect my lunar age?',
+    answer:
+      'No. A Chinese leap month (闰月) is an extra month inserted within an existing lunar year to keep the lunar calendar aligned with the seasons. It does not change the lunar year count used for Xūsuì.',
+  },
+  {
+    question: 'What dates are supported by this Lunar Age Calculator?',
+    answer:
+      'The calculator supports Gregorian dates from January 1, 1900 through December 31, 2100. Entering dates outside this range or invalid calendar dates (such as February 29 in a non-leap year) displays a clear validation message.',
+  },
+  {
+    question: 'Is my birth date stored or sent to a server?',
+    answer:
+      'No. All calendar conversions and lunar age calculations run entirely in your browser. Your birth date is never transmitted to or stored on any backend server.',
+  },
+];
+
+const structuredData = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faqs.map((item) => ({
+    '@type': 'Question',
+    name: item.question,
+    acceptedAnswer: {
+      '@type': 'Answer',
+      text: item.answer,
+    },
+  })),
+};
+---
+
+<Layout
+  title="Frequently Asked Questions — Lunar Age Calculator"
+  description="Answers to common questions about Chinese lunar age (虚岁 / Xūsuì), Chinese New Year boundaries, leap months, and how lunar age differs from Western age."
+  canonicalPath="/faq"
+  structuredData={structuredData}
+>
+  <div class="mx-auto max-w-3xl px-4 py-10 sm:px-6 sm:py-14">
+    <h1 class="text-3xl font-bold tracking-tight text-ink sm:text-4xl">
+      Frequently Asked Questions
+    </h1>
+    <p class="mt-3 text-base text-muted leading-relaxed sm:text-lg">
+      Clear answers to common questions about calculating traditional Chinese lunar age
+      (<span lang="zh-Hans">虚岁</span>, Xūsuì).
+    </p>
+
+    <div class="mt-8 space-y-3">
+      {
+        faqs.map((faq, index) => (
+          <details
+            open={index === 0}
+            class="group rounded-xl border border-hairline bg-surface open:shadow-xs"
+          >
+            <summary class="flex cursor-pointer list-none items-center justify-between gap-4 px-5 py-4 text-left text-base font-semibold text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-seal rounded-xl">
+              <span>{faq.question}</span>
+              <span
+                aria-hidden="true"
+                class="shrink-0 text-muted transition-transform duration-200 group-open:rotate-45 text-lg leading-none"
+              >
+                +
+              </span>
+            </summary>
+            <div class="border-t border-hairline px-5 py-4 text-sm text-muted leading-relaxed">
+              {faq.answer}
+            </div>
+          </details>
+        ))
+      }
+    </div>
+
+    <div class="mt-12 rounded-xl border border-hairline bg-subtle/60 p-6 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+      <div>
+        <h2 class="text-base font-semibold text-ink">Try the calculator</h2>
+        <p class="mt-1 text-sm text-muted">
+          See your exact lunar birth date and Chinese New Year boundary details.
+        </p>
+      </div>
+      <a
+        href="/"
+        class="btn-press inline-flex items-center justify-center rounded-lg bg-seal px-4 py-2.5 text-sm font-semibold text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-seal shrink-0"
+      >
+        Calculate Lunar Age
+      </a>
+    </div>
+  </div>
+</Layout>
+

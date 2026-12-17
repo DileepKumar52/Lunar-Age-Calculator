@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://chineselunaragecalculator.com/sitemap-index.xml
+
