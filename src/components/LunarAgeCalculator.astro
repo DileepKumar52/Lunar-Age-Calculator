@@ -3,19 +3,22 @@
 
 <section
   aria-labelledby="calculator-heading"
-  class="rounded-2xl border border-hairline bg-surface p-5 shadow-xs sm:p-8"
+  class="rounded-[16px] border border-hairline bg-canvas-elevated p-5 floating-shadow sm:p-8"
 >
-  <div class="flex flex-col gap-1 sm:flex-row sm:items-baseline sm:justify-between">
-    <h2 id="calculator-heading" class="text-lg font-semibold text-ink sm:text-xl">
-      Calculate Your Chinese Lunar Age
-    </h2>
-    <p class="text-xs text-muted">Supported years: 1900–2100</p>
+  <div class="flex flex-col gap-1 sm:flex-row sm:items-baseline sm:justify-between border-b border-hairline pb-4">
+    <div>
+      <p class="mono-eyebrow text-mute">Calculator</p>
+      <h2 id="calculator-heading" class="mt-1 heading-md text-ink">
+        Calculate Your Chinese Lunar Age
+      </h2>
+    </div>
+    <p class="font-mono text-xs text-mute tabular-nums">Range: 1900–2100</p>
   </div>
 
   <form id="lunar-age-form" novalidate class="mt-5 space-y-5">
     <div class="grid gap-4 sm:grid-cols-2">
       <div>
-        <label for="birth-date" class="block text-sm font-medium text-ink">
+        <label for="birth-date" class="block text-sm font-medium tracking-[-0.02em] text-ink">
           Date of Birth
         </label>
         <input
@@ -26,20 +29,20 @@
           max="2100-12-31"
           autocomplete="bday"
           required
-          class="mt-1.5 block w-full rounded-lg border border-hairline bg-canvas px-3.5 py-2.5 text-base text-ink tabular-nums focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-seal"
+          class="mt-1.5 block w-full rounded-[6px] border border-hairline bg-canvas-elevated px-3 py-2 text-sm sm:text-base text-ink tabular-nums focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-link"
         />
-        <p class="mt-1 text-xs text-muted">Gregorian (solar) birth date</p>
+        <p class="mt-1.5 text-xs text-mute">Gregorian (solar) birth date</p>
       </div>
 
       <div>
         <div class="flex items-center justify-between gap-2">
-          <label for="target-date" class="block text-sm font-medium text-ink">
+          <label for="target-date" class="block text-sm font-medium tracking-[-0.02em] text-ink">
             Calculate As Of Date
           </label>
           <button
             id="reset-today-btn"
             type="button"
-            class="text-xs font-medium text-seal hover:text-seal-dark underline-offset-2 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-seal rounded"
+            class="text-xs font-medium text-link hover:text-link-deep underline-offset-2 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-link rounded-[6px] cursor-pointer"
           >
             Use Today
           </button>
@@ -52,9 +55,9 @@
           max="2100-12-31"
           autocomplete="off"
           required
-          class="mt-1.5 block w-full rounded-lg border border-hairline bg-canvas px-3.5 py-2.5 text-base text-ink tabular-nums focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-seal"
+          class="mt-1.5 block w-full rounded-[6px] border border-hairline bg-canvas-elevated px-3 py-2 text-sm sm:text-base text-ink tabular-nums focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-link"
         />
-        <p class="mt-1 text-xs text-muted">Defaults to today&rsquo;s date</p>
+        <p class="mt-1.5 text-xs text-mute">Defaults to today&rsquo;s date</p>
       </div>
     </div>
 
@@ -62,7 +65,7 @@
       id="calc-error"
       role="alert"
       aria-live="assertive"
-      class="hidden rounded-lg border border-seal/30 bg-seal/5 px-4 py-3 text-sm text-seal-dark"
+      class="hidden rounded-[6px] border border-error/30 bg-error/5 px-3.5 py-2.5 text-sm text-error-deep"
     >
     </div>
 
@@ -71,34 +74,34 @@
         <button
           id="calculate-btn"
           type="submit"
-          class="btn-press inline-flex items-center justify-center rounded-lg bg-seal px-5 py-2.5 text-sm font-semibold text-white shadow-xs focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-seal cursor-pointer"
+          class="btn-press inline-flex h-10 items-center justify-center rounded-[6px] bg-primary px-4 text-sm font-medium text-on-primary hover:bg-primary/90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-link cursor-pointer"
         >
           Calculate Lunar Age
         </button>
         <button
           id="clear-btn"
           type="button"
-          class="btn-press inline-flex items-center justify-center rounded-lg border border-hairline bg-surface px-4 py-2.5 text-sm font-medium text-ink hover:bg-subtle focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-seal cursor-pointer"
+          class="btn-press inline-flex h-10 items-center justify-center rounded-[6px] border border-hairline bg-canvas-elevated px-3.5 text-sm font-medium text-ink hover:bg-hairline-soft focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-link cursor-pointer"
         >
           Clear
         </button>
       </div>
 
-      <div class="flex flex-wrap items-center gap-1.5 text-xs text-muted">
+      <div class="flex flex-wrap items-center gap-1.5 text-xs text-mute">
         <span>Try boundary:</span>
         <button
           type="button"
           data-preset-dob="1990-01-26"
-          class="preset-btn rounded-md border border-hairline bg-subtle/70 px-2.5 py-1 font-medium text-ink hover:bg-subtle focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-seal cursor-pointer tabular-nums"
+          class="preset-btn btn-press rounded-[6px] border border-hairline bg-canvas px-2.5 py-1 font-mono text-xs font-medium text-ink hover:bg-hairline-soft focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-link cursor-pointer tabular-nums"
         >
-          Jan 26, 1990
+          1990-01-26
         </button>
         <button
           type="button"
           data-preset-dob="1990-01-27"
-          class="preset-btn rounded-md border border-hairline bg-subtle/70 px-2.5 py-1 font-medium text-ink hover:bg-subtle focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-seal cursor-pointer tabular-nums"
+          class="preset-btn btn-press rounded-[6px] border border-hairline bg-canvas px-2.5 py-1 font-mono text-xs font-medium text-ink hover:bg-hairline-soft focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-link cursor-pointer tabular-nums"
         >
-          Jan 27, 1990
+          1990-01-27
         </button>
       </div>
     </div>
@@ -110,56 +113,56 @@
     class="hidden mt-7 border-t border-hairline pt-6 result-reveal"
   >
     <div class="grid gap-4 sm:grid-cols-3">
-      <div class="rounded-xl border border-seal/20 bg-seal/5 p-4 sm:col-span-2">
-        <p class="text-xs font-medium text-seal-dark">
+      <div class="rounded-[12px] border border-hairline bg-canvas p-5 sm:col-span-2">
+        <p class="mono-eyebrow text-mute">
           Traditional Chinese Lunar Age (<span lang="zh-Hans">虚岁</span>, Xūsuì)
         </p>
-        <div class="mt-1.5 flex items-baseline gap-2.5">
-          <p id="res-lunar-age" class="text-4xl font-bold tracking-tight text-ink tabular-nums sm:text-5xl">
+        <div class="mt-2 flex items-baseline gap-2.5">
+          <p id="res-lunar-age" class="text-4xl font-semibold tracking-[-0.04em] text-ink tabular-nums sm:text-5xl">
             —
           </p>
-          <span class="text-base font-medium text-muted">years old</span>
+          <span class="text-base font-medium text-body">years old</span>
         </div>
-        <p id="res-age-diff" class="mt-2 text-sm text-muted"></p>
+        <p id="res-age-diff" class="mt-2 text-sm text-body"></p>
       </div>
 
-      <div class="rounded-xl border border-hairline bg-subtle/60 p-4 flex flex-col justify-between">
+      <div class="rounded-[12px] border border-hairline bg-canvas-elevated p-5 flex flex-col justify-between">
         <div>
-          <p class="text-xs font-medium text-muted">
+          <p class="mono-eyebrow text-mute">
             Western Age (<span lang="zh-Hans">周岁</span>)
           </p>
-          <p id="res-western-age" class="mt-1.5 text-2xl font-semibold text-ink tabular-nums">
+          <p id="res-western-age" class="mt-2 text-2xl font-semibold tracking-[-0.02em] text-ink tabular-nums">
             —
           </p>
         </div>
         <button
           id="copy-result-btn"
           type="button"
-          class="btn-press mt-4 inline-flex w-full items-center justify-center rounded-md border border-hairline bg-surface px-3 py-1.5 text-xs font-medium text-ink hover:bg-subtle focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-seal cursor-pointer"
+          class="btn-press mt-4 inline-flex h-8 w-full items-center justify-center rounded-[6px] border border-hairline bg-canvas-elevated px-3 text-xs font-medium text-ink hover:bg-hairline-soft focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-link cursor-pointer"
         >
           Copy Summary
         </button>
       </div>
     </div>
 
-    <dl class="mt-5 grid gap-3 sm:grid-cols-3 text-sm">
-      <div class="rounded-lg border border-hairline bg-canvas p-3.5">
-        <dt class="text-xs font-medium text-muted">Chinese Lunar Birth Date</dt>
-        <dd id="res-lunar-dob" class="mt-1 font-medium text-ink tabular-nums"></dd>
+    <dl class="mt-4 grid gap-3 sm:grid-cols-3 text-sm">
+      <div class="rounded-[12px] border border-hairline bg-canvas-elevated p-4">
+        <dt class="text-xs font-medium text-mute">Chinese Lunar Birth Date</dt>
+        <dd id="res-lunar-dob" class="mt-1.5 font-medium text-ink tabular-nums"></dd>
       </div>
-      <div class="rounded-lg border border-hairline bg-canvas p-3.5">
-        <dt class="text-xs font-medium text-muted">Birth Year Zodiac &amp; Stem-Branch</dt>
-        <dd id="res-zodiac" class="mt-1 font-medium text-ink"></dd>
+      <div class="rounded-[12px] border border-hairline bg-canvas-elevated p-4">
+        <dt class="text-xs font-medium text-mute">Birth Year Zodiac &amp; Stem-Branch</dt>
+        <dd id="res-zodiac" class="mt-1.5 font-medium text-ink"></dd>
       </div>
-      <div class="rounded-lg border border-hairline bg-canvas p-3.5">
-        <dt class="text-xs font-medium text-muted">Next Lunar Age Increment</dt>
-        <dd id="res-next-cny" class="mt-1 font-medium text-ink tabular-nums"></dd>
+      <div class="rounded-[12px] border border-hairline bg-canvas-elevated p-4">
+        <dt class="text-xs font-medium text-mute">Next Lunar Age Increment</dt>
+        <dd id="res-next-cny" class="mt-1.5 font-medium text-ink tabular-nums"></dd>
       </div>
     </dl>
 
     <div
       id="res-boundary-note"
-      class="mt-4 rounded-lg border border-jade/20 bg-jade/5 px-4 py-3 text-sm text-ink leading-relaxed"
+      class="mt-4 rounded-[12px] border border-hairline bg-hairline-soft/60 px-4 py-3 text-sm text-body leading-relaxed"
     >
     </div>
   </div>
@@ -377,4 +380,3 @@
     });
   }
 </script>
-
