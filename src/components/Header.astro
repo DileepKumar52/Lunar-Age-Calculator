@@ -1,0 +1,146 @@
+---
+interface Props {
+  currentPath: string;
+}
+
+const { currentPath } = Astro.props;
+
+const navLinks = [
+  { href: '/', label: 'Calculator' },
+  { href: '/how-it-works', label: 'How It Works' },
+  { href: '/faq', label: 'FAQ' },
+  { href: '/about', label: 'About' },
+];
+
+function isActive(href: string, current: string): boolean {
+  if (href === '/') return current === '/' || current === '';
+  return current.replace(/\/$/, '') === href;
+}
+---
+
+<header class="border-b border-hairline bg-surface/90 backdrop-blur-sm sticky top-0 z-30">
+  <div class="mx-auto flex max-w-5xl items-center justify-between gap-4 px-4 py-3.5 sm:px-6">
+    <a
+      href="/"
+      class="flex items-center gap-2.5 text-ink font-semibold tracking-tight rounded-md focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-seal"
+    >
+      <span
+        aria-hidden="true"
+        class="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-md bg-seal text-white text-sm font-bold"
+      >
+        虚
+      </span>
+      <span class="text-base sm:text-lg">Lunar Age Calculator</span>
+    </a>
+
+    <nav aria-label="Primary navigation" class="hidden md:flex items-center gap-1">
+      {
+        navLinks.map((link) => {
+          const active = isActive(link.href, currentPath);
+          return (
+            <a
+              href={link.href}
+              aria-current={active ? 'page' : undefined}
+              class:list={[
+                'px-3 py-1.5 rounded-md text-sm font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-seal',
+                active
+                  ? 'bg-subtle text-ink'
+                  : 'text-muted hover:text-ink hover:bg-subtle/60',
+              ]}
+            >
+              {link.label}
+            </a>
+          );
+        })
+      }
+    </nav>
+
+    <button
+      id="mobile-menu-btn"
+      type="button"
+      aria-expanded="false"
+      aria-controls="mobile-menu"
+      aria-label="Toggle navigation menu"
+      class="md:hidden inline-flex items-center justify-center rounded-md border border-hairline bg-surface p-2 text-ink hover:bg-subtle focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-seal btn-press"
+    >
+      <svg
+        id="mobile-menu-icon-open"
+        aria-hidden="true"
+        class="h-5 w-5"
+        fill="none"
+        viewBox="0 0 24 24"
+        stroke="currentColor"
+        stroke-width="1.75"
+      >
+        <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+      </svg>
+      <svg
+        id="mobile-menu-icon-close"
+        aria-hidden="true"
+        class="hidden h-5 w-5"
+        fill="none"
+        viewBox="0 0 24 24"
+        stroke="currentColor"
+        stroke-width="1.75"
+      >
+        <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+      </svg>
+    </button>
+  </div>
+
+  <nav
+    id="mobile-menu"
+    aria-label="Mobile navigation"
+    class="hidden md:hidden border-t border-hairline bg-surface px-4 py-3"
+  >
+    <ul class="flex flex-col gap-1">
+      {
+        navLinks.map((link) => {
+          const active = isActive(link.href, currentPath);
+          return (
+            <li>
+              <a
+                href={link.href}
+                aria-current={active ? 'page' : undefined}
+                class:list={[
+                  'block px-3 py-2 rounded-md text-sm font-medium focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-seal',
+                  active ? 'bg-subtle text-ink' : 'text-muted hover:text-ink hover:bg-subtle/60',
+                ]}
+              >
+                {link.label}
+              </a>
+            </li>
+          );
+        })
+      }
+    </ul>
+  </nav>
+</header>
+
+<script>
+  const btn = document.getElementById('mobile-menu-btn');
+  const menu = document.getElementById('mobile-menu');
+  const iconOpen = document.getElementById('mobile-menu-icon-open');
+  const iconClose = document.getElementById('mobile-menu-icon-close');
+
+  if (btn && menu && iconOpen && iconClose) {
+    const setOpen = (open: boolean) => {
+      btn.setAttribute('aria-expanded', String(open));
+      menu.classList.toggle('hidden', !open);
+      iconOpen.classList.toggle('hidden', open);
+      iconClose.classList.toggle('hidden', !open);
+    };
+
+    btn.addEventListener('click', () => {
+      const currentlyOpen = btn.getAttribute('aria-expanded') === 'true';
+      setOpen(!currentlyOpen);
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && btn.getAttribute('aria-expanded') === 'true') {
+        setOpen(false);
+        btn.focus();
+      }
+    });
+  }
+</script>
