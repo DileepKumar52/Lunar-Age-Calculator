@@ -30,6 +30,19 @@ const canonicalUrl = `${siteOrigin}${normalizedPath}`;
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="theme-color" content="#fafafa" />
+    <script is:inline>
+      (function () {
+        try {
+          var stored = localStorage.getItem('theme');
+          var prefersDark =
+            window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+          var isDark = stored === 'dark' || (!stored && prefersDark);
+          document.documentElement.classList.toggle('dark', isDark);
+          var meta = document.querySelector('meta[name="theme-color"]');
+          if (meta) meta.setAttribute('content', isDark ? '#0a0a0a' : '#fafafa');
+        } catch (e) {}
+      })();
+    </script>
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="icon" href="/favicon.ico" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -75,7 +88,7 @@ const canonicalUrl = `${siteOrigin}${normalizedPath}`;
 
     <Header currentPath={Astro.url.pathname} />
 
-    <main id="main-content" class="flex-1">
+    <main id="main-content" class="flex-1 min-w-0">
       <slot />
     </main>
 

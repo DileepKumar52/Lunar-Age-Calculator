@@ -10,8 +10,8 @@
   --color-body: #4d4d4d;
   --color-mute: #8f8f8f;
   --color-faint: #a1a1a1;
-  --color-hairline: #ebebeb;
-  --color-hairline-soft: #f2f2f2;
+  --color-hairline: #d4d4d4;
+  --color-hairline-soft: #efefef;
   --color-canvas: #fafafa;
   --color-canvas-elevated: #ffffff;
 
@@ -42,12 +42,42 @@
 
 @layer base {
   html {
+    color-scheme: light;
     background-color: var(--color-canvas);
     color: var(--color-ink);
     font-family: var(--font-sans);
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     text-rendering: optimizeLegibility;
+    overflow-x: clip;
+  }
+
+  html.dark {
+    color-scheme: dark;
+    --color-primary: #ededed;
+    --color-on-primary: #0a0a0a;
+    --color-ink: #ededed;
+    --color-body: #a1a1a1;
+    --color-mute: #888888;
+    --color-faint: #666666;
+    --color-hairline: #262626;
+    --color-hairline-soft: #171717;
+    --color-canvas: #0a0a0a;
+    --color-canvas-elevated: #111111;
+
+    --color-link: #3291ff;
+    --color-link-deep: #52a8ff;
+    --color-link-soft: #0c2d57;
+
+    --color-error: #ff4d4d;
+    --color-error-deep: #ff6b6b;
+    --color-warning: #f5a623;
+    --color-warning-soft: #332200;
+    --color-warning-deep: #ffbe4f;
+  }
+
+  body {
+    overflow-x: clip;
   }
 
   @media (pointer: fine) {
@@ -85,14 +115,14 @@
 }
 
 .display-xl {
-  font-size: clamp(2.125rem, 5vw, 3rem);
+  font-size: clamp(2rem, 5.5vw, 3rem);
   font-weight: 600;
   line-height: 1.05;
   letter-spacing: -0.05em;
 }
 
 .heading-lg {
-  font-size: clamp(1.625rem, 3.2vw, 2rem);
+  font-size: clamp(1.5rem, 3.5vw, 2rem);
   font-weight: 600;
   line-height: 1.25;
   letter-spacing: -0.04em;
@@ -115,14 +145,33 @@
     radial-gradient(45% 50% at 24% 78%, rgba(249, 203, 40, 0.12) 0%, transparent 70%);
 }
 
+html.dark .hero-mesh {
+  background-image:
+    radial-gradient(60% 70% at 18% 18%, rgba(0, 124, 240, 0.2) 0%, transparent 70%),
+    radial-gradient(50% 60% at 82% 20%, rgba(121, 40, 202, 0.22) 0%, transparent 70%),
+    radial-gradient(45% 55% at 52% 10%, rgba(0, 223, 216, 0.16) 0%, transparent 70%),
+    radial-gradient(40% 50% at 78% 72%, rgba(255, 0, 128, 0.14) 0%, transparent 70%),
+    radial-gradient(45% 50% at 24% 78%, rgba(249, 203, 40, 0.12) 0%, transparent 70%);
+}
+
 .whisper-shadow {
   box-shadow: 0 1px 1px rgba(0, 0, 0, 0.04);
+}
+
+html.dark .whisper-shadow {
+  box-shadow: 0 1px 1px rgba(0, 0, 0, 0.3);
 }
 
 .floating-shadow {
   box-shadow:
     0 2px 2px rgba(0, 0, 0, 0.04),
     0 8px 16px -4px rgba(0, 0, 0, 0.06);
+}
+
+html.dark .floating-shadow {
+  box-shadow:
+    0 2px 4px rgba(0, 0, 0, 0.4),
+    0 12px 24px -6px rgba(0, 0, 0, 0.55);
 }
 
 .btn-press {

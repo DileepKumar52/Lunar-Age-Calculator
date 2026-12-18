@@ -1,4 +1,4 @@
-import { Lunar, Solar } from 'lunar-javascript';
+import { Lunar, LunarYear, Solar } from 'lunar-javascript';
 
 export const MIN_SUPPORTED_YEAR = 1900;
 export const MAX_SUPPORTED_YEAR = 2100;
@@ -14,6 +14,7 @@ export interface LunarConversionResult {
   gregorian: ParsedGregorianDate;
   lunarYear: number;
   lunarMonth: number;
+  rawLunarMonth: number;
   isLeapMonth: boolean;
   lunarDay: number;
   lunarYearInChinese: string;
@@ -23,7 +24,16 @@ export interface LunarConversionResult {
   zodiacZh: string;
   zodiacEn: string;
   chineseNewYearForGregorianYear: ParsedGregorianDate;
+  chineseNewYearForLunarYear: ParsedGregorianDate;
   nextChineseNewYear: ParsedGregorianDate;
+}
+
+export interface LunarMonthSpec {
+  lunarYear: number;
+  rawMonth: number;
+  month: number;
+  isLeap: boolean;
+  dayCount: number;
 }
 
 const ZODIAC_MAP: Record<string, string> = {
@@ -118,12 +128,14 @@ export function convertGregorianToLunar(date: ParsedGregorianDate): LunarConvers
   const zodiacZh = lunar.getYearShengXiao();
 
   const cnySameGregorianYear = Lunar.fromYmd(date.year, 1, 1).getSolar();
+  const cnyForLunarYear = Lunar.fromYmd(lunarYear, 1, 1).getSolar();
   const nextCny = Lunar.fromYmd(lunarYear + 1, 1, 1).getSolar();
 
   return {
     gregorian: date,
     lunarYear,
     lunarMonth,
+    rawLunarMonth: rawMonth,
     isLeapMonth,
     lunarDay: lunar.getDay(),
     lunarYearInChinese: lunar.getYearInChinese(),
@@ -133,7 +145,26 @@ export function convertGregorianToLunar(date: ParsedGregorianDate): LunarConvers
     zodiacZh,
     zodiacEn: ZODIAC_MAP[zodiacZh] ?? zodiacZh,
     chineseNewYearForGregorianYear: solarToParsedDate(cnySameGregorianYear),
+    chineseNewYearForLunarYear: solarToParsedDate(cnyForLunarYear),
     nextChineseNewYear: solarToParsedDate(nextCny),
   };
+}
+
+/**
+ * Returns the ordered list of lunar months (including any leap month)
+ * and their exact day counts (29 or 30) for a given Chinese lunar year.
+ */
+export function getLunarYearMonths(lunarYear: number): LunarMonthSpec[] {
+  const yearObj = LunarYear.fromYear(lunarYear);
+  return yearObj
+    .getMonths()
+    .filter((m) => m.getYear() === lunarYear)
+    .map((m) => ({
+      lunarYear: m.getYear(),
+      rawMonth: m.getMonth(),
+      month: Math.abs(m.getMonth()),
+      isLeap: m.isLeap(),
+      dayCount: m.getDayCount(),
+    }));
 }
 
