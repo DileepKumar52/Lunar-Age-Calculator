@@ -1,61 +1,109 @@
 ---
 import Layout from '../layouts/Layout.astro';
 
+const CURRENT_LUNAR_YEAR = {
+  year: 2026,
+  zodiac: 'Horse',
+  ganZhi: '丙午',
+  startDate: 'February 17, 2026',
+  endDate: 'February 5, 2027',
+};
+
 const faqs = [
+  {
+    question: 'What is my Chinese lunar age (虚岁 / Xūsuì) and how old am I in lunar years?',
+    answer:
+      'Your Chinese lunar age (虚岁, Xūsuì) is your traditional age counted in Chinese lunar calendar years rather than completed solar years. You start at 1 sui (虚岁) at birth and gain 1 year on each Chinese New Year, so your lunar age is always 1 or 2 years higher than your Western age. Enter your birth date in our Lunar Age Calculator to see your exact completed sui plus elapsed lunar months, weeks, and days.',
+  },
+  {
+    question: 'What is a Lunar Age Calculator and how do I find my lunar age by date of birth?',
+    answer:
+      'A Lunar Age Calculator converts your Gregorian (solar) date of birth and a target date into the traditional Chinese lunisolar calendar, then calculates your Xūsuì age. To find your lunar age, select your birth date and either today’s date or a custom “as of” date—our calculator automatically checks Chinese New Year boundaries and displays both your traditional lunar age and exact Western age.',
+  },
+  {
+    question: 'What is the formula for calculating Chinese lunar age vs. Western age?',
+    answer:
+      'The formula for traditional Chinese lunar age is: Lunar Age = (Target Chinese Lunar Year − Birth Chinese Lunar Year) + 1. By contrast, Western (Gregorian) age counts completed calendar years, months, weeks, and days elapsed from your exact birth date to the target date.',
+  },
+  {
+    question: `What Chinese lunar year are we in (${CURRENT_LUNAR_YEAR.year})?`,
+    answer:
+      `Chinese Lunar Year ${CURRENT_LUNAR_YEAR.year} is the Year of the ${CURRENT_LUNAR_YEAR.zodiac} (${CURRENT_LUNAR_YEAR.ganZhi}), which began on Chinese New Year (${CURRENT_LUNAR_YEAR.startDate}) and runs through ${CURRENT_LUNAR_YEAR.endDate}. Any Gregorian date in ${CURRENT_LUNAR_YEAR.year} before ${CURRENT_LUNAR_YEAR.startDate} belongs to the previous lunar year.`,
+  },
+  {
+    question: 'How do you calculate a Chinese lunar year?',
+    answer:
+      'A Chinese lunar year begins on Chinese New Year (the first day of the first lunar month, falling between January 21 and February 20) and ends on the day before the next Chinese New Year. Because lunar months follow moon phases (29 or 30 days), the calendar cannot be approximated by subtracting Gregorian years alone—our calculator uses astronomical lunisolar rules via lunar-javascript.',
+  },
   {
     question: 'Why is my Chinese lunar age 1 or 2 years older than my Western age?',
     answer:
-      'Two rules create the difference: first, traditional Chinese age reckoning counts a newborn as 1 year old at birth (rather than 0). Second, everyone gains a year on Chinese New Year instead of on their personal birthday. Before your birthday in a given year—or if you were born just before Chinese New Year—your lunar age can be 2 years higher than your Western age; otherwise, it is 1 year higher.',
+      'Two rules create the difference: first, traditional Chinese age reckoning counts a newborn as 1 year old at birth (rather than 0). Second, everyone gains a year on Chinese New Year instead of on their personal birthday. Before your birthday in a given year—or if you were born just before Chinese New Year—your lunar age is 2 years higher than your Western age; otherwise, it is 1 year higher.',
   },
   {
-    question: 'Does my lunar age increase on my birthday or on Chinese New Year?',
+    question: 'What is the difference between a lunar birthday and a Gregorian birthday?',
     answer:
-      'In traditional Chinese lunar age (虚岁 / Xūsuì), your age increases by 1 on Chinese New Year (the first day of the first lunar month), not on your individual birthday.',
+      'A Gregorian birthday falls on the same solar calendar date every year (such as June 15). A Chinese lunar birthday falls on the same lunar month and lunar day (for example, the 5th day of the 5th lunar month), which shifts across different Gregorian dates each year because the lunar year is typically 354 or 355 days long—or 383–385 days in a leap-month year.',
   },
   {
-    question: 'What happens if a baby is born the day before Chinese New Year?',
+    question: 'How do you calculate a mother’s lunar age for traditional baby gender prediction charts?',
     answer:
-      'A baby born on Lunar New Year’s Eve is 1 year old at birth and turns 2 years old the very next day on Chinese New Year. That is why checking the exact Chinese New Year boundary for your birth year is essential.',
-  },
-  {
-    question: 'Why does the calculator ask for my Gregorian birth date?',
-    answer:
-      'Most official birth records use the Gregorian (solar) calendar. Our Chinese Lunar Age Calculator converts your Gregorian birth date to the Chinese lunisolar calendar using astronomical rules via lunar-javascript, then computes your Xūsuì age.',
+      'In traditional Chinese folklore, the Chinese Gender Prediction Chart uses the mother’s Chinese lunar age (虚岁) at conception and the lunar month of conception. You can calculate the mother’s lunar age by entering her date of birth and setting the “Calculate As Of Date” to the conception date. Please note that traditional baby gender charts are a cultural custom for entertainment only and have no scientific or medical accuracy for predicting a baby’s sex.',
   },
   {
     question: 'Do Chinese leap months affect my lunar age?',
     answer:
-      'No. A Chinese leap month (闰月) is an extra month inserted within an existing lunar year to keep the lunar calendar aligned with the seasons. It does not change the lunar year count used for Xūsuì.',
+      'No. A Chinese leap month (闰月) is an extra month inserted within an existing lunar year roughly every 2 to 3 years to keep the lunar calendar aligned with the seasons. It does not change the lunar year count used for Xūsuì, though our calculator accurately includes leap months when counting elapsed lunar months within your current age period.',
   },
   {
-    question: 'What dates are supported by this Lunar Age Calculator?',
+    question: 'How accurate is the Chinese lunar calendar in this calculator?',
     answer:
-      'The calculator supports Gregorian dates from January 1, 1900 through December 31, 2100. Entering dates outside this range or invalid calendar dates (such as February 29 in a non-leap year) displays a clear validation message.',
+      'Calendar conversions are powered by lunar-javascript, which models the traditional Chinese lunisolar calendar—including exact Chinese New Year dates, 29- and 30-day lunar months, leap months, and Heavenly Stems and Earthly Branches (干支)—across Gregorian dates from January 1, 1900 through December 31, 2100.',
   },
   {
     question: 'Is my birth date stored or sent to a server?',
     answer:
-      'No. All calendar conversions and lunar age calculations run entirely in your browser. Your birth date is never transmitted to or stored on any backend server.',
+      'No. All calendar conversions and age calculations run locally in your browser. Your birth date is never transmitted to or stored on any backend server.',
   },
 ];
 
-const structuredData = {
-  '@context': 'https://schema.org',
-  '@type': 'FAQPage',
-  mainEntity: faqs.map((item) => ({
-    '@type': 'Question',
-    name: item.question,
-    acceptedAnswer: {
-      '@type': 'Answer',
-      text: item.answer,
-    },
-  })),
-};
+const structuredData = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: faqs.map((item) => ({
+      '@type': 'Question',
+      name: item.question,
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: item.answer,
+      },
+    })),
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      {
+        '@type': 'ListItem',
+        position: 1,
+        name: 'Lunar Age Calculator',
+        item: 'https://chineselunaragecalculator.com/',
+      },
+      {
+        '@type': 'ListItem',
+        position: 2,
+        name: 'FAQ',
+        item: 'https://chineselunaragecalculator.com/faq',
+      },
+    ],
+  },
+];
 ---
 
 <Layout
-  title="Frequently Asked Questions — Lunar Age Calculator"
-  description="Answers to common questions about Chinese lunar age (虚岁 / Xūsuì), Chinese New Year boundaries, leap months, and how lunar age differs from Western age."
+  title="Frequently Asked Questions — Chinese Lunar Age Calculator"
+  description="Answers to common questions about Chinese lunar age (虚岁 / Xūsuì), 2026 Year of the Horse, lunar age formulas, leap months, and Western age comparisons."
   canonicalPath="/faq"
   structuredData={structuredData}
 >
@@ -66,7 +114,14 @@ const structuredData = {
     </h1>
     <p class="mt-4 text-base text-body leading-relaxed sm:text-lg">
       Clear answers to common questions about calculating traditional Chinese lunar age
-      (<span lang="zh-Hans">虚岁</span>, Xūsuì).
+      (<span lang="zh-Hans">虚岁</span>, Xūsuì) by date of birth, Chinese New Year boundaries,
+      and how it compares to Western age. For step-by-step math, see{' '}
+      <a
+        href="/how-it-works"
+        class="text-link hover:text-link-deep underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-link rounded-[6px]"
+      >
+        How It Works
+      </a>.
     </p>
 
     <div class="mt-10 space-y-3">
@@ -95,9 +150,9 @@ const structuredData = {
 
     <div class="mt-14 rounded-[16px] border border-hairline bg-canvas-elevated p-6 sm:p-8 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
       <div>
-        <h2 class="heading-md text-ink">Try the calculator</h2>
+        <h2 class="heading-md text-ink">Try the Lunar Age Calculator</h2>
         <p class="mt-1 text-sm text-body">
-          See your exact lunar birth date and Chinese New Year boundary details.
+          See your exact lunar birth date, completed sui, and Western age breakdown.
         </p>
       </div>
       <a

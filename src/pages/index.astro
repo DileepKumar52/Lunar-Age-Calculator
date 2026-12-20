@@ -2,27 +2,42 @@
 import Layout from '../layouts/Layout.astro';
 import LunarAgeCalculator from '../components/LunarAgeCalculator.astro';
 
-const structuredData = {
-  '@context': 'https://schema.org',
-  '@type': 'WebApplication',
-  name: 'Chinese Lunar Age Calculator',
-  url: 'https://chineselunaragecalculator.com/',
-  applicationCategory: 'UtilitiesApplication',
-  operatingSystem: 'Any',
-  browserRequirements: 'Requires JavaScript',
-  description:
-    'Calculate your traditional Chinese lunar age (虚岁 / Xūsuì) from your Gregorian date of birth with accurate Chinese New Year boundary handling.',
-  offers: {
-    '@type': 'Offer',
-    price: '0',
-    priceCurrency: 'USD',
-  },
+const CURRENT_LUNAR_YEAR = {
+  year: 2026,
+  zodiac: 'Horse',
+  ganZhi: '丙午',
+  cnyDate: 'February 17, 2026',
 };
+
+const structuredData = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'WebApplication',
+    name: 'Chinese Lunar Age Calculator',
+    url: 'https://chineselunaragecalculator.com/',
+    applicationCategory: 'UtilitiesApplication',
+    operatingSystem: 'Any',
+    browserRequirements: 'Requires JavaScript',
+    description:
+      'Chinese Lunar Age Calculator by date of birth. Calculate your traditional Chinese age (虚岁 / Xūsuì) and exact Western age with Chinese New Year boundary accuracy.',
+    offers: {
+      '@type': 'Offer',
+      price: '0',
+      priceCurrency: 'USD',
+    },
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'WebSite',
+    name: 'Chinese Lunar Age Calculator',
+    url: 'https://chineselunaragecalculator.com/',
+  },
+];
 ---
 
 <Layout
-  title="Lunar Age Calculator — Traditional Chinese Age (虚岁 / Xūsuì)"
-  description="Calculate your traditional Chinese lunar age (虚岁 / Xūsuì) accurately from your date of birth, with exact Chinese New Year boundary handling and Western age comparison."
+  title="Lunar Age Calculator — Chinese Age by Date of Birth (虚岁)"
+  description="Free Chinese Lunar Age Calculator by date of birth. Find your traditional 虚岁 (Xūsuì) age for 2026 with exact Chinese New Year boundaries and Western age breakdown."
   canonicalPath="/"
   structuredData={structuredData}
 >
@@ -36,8 +51,10 @@ const structuredData = {
           Lunar Age Calculator
         </h1>
         <p class="mt-4 text-base text-body leading-relaxed sm:text-lg">
-          Calculate your traditional Chinese lunar age (<span lang="zh-Hans">虚岁</span>, Xūsuì) from
-          your Gregorian date of birth, using exact Chinese New Year boundaries.
+          Use this <strong class="font-medium text-ink">Chinese Lunar Age Calculator</strong> by date
+          of birth to find your traditional <span lang="zh-Hans">虚岁</span> (Xūsuì) age alongside
+          your exact Western age—updated for {CURRENT_LUNAR_YEAR.year} (Year of the {CURRENT_LUNAR_YEAR.zodiac}, <span lang="zh-Hans">{CURRENT_LUNAR_YEAR.ganZhi}</span>)
+          with precise Chinese New Year boundaries.
         </p>
       </div>
 
@@ -54,8 +71,8 @@ const structuredData = {
         How Chinese Lunar Age Differs from Western Age
       </h2>
       <p class="mt-2 max-w-2xl text-sm text-body leading-relaxed sm:text-base">
-        The Chinese Age Calculator follows traditional East Asian age reckoning, which counts
-        years by lunar calendar years rather than completed 365-day cycles.
+        Unlike a standard Western age calculator that counts completed solar years since birth,
+        traditional East Asian age reckoning counts Chinese lunar calendar years.
       </p>
 
       <div class="mt-8 grid gap-4 sm:grid-cols-3">
@@ -73,7 +90,7 @@ const structuredData = {
           <h3 class="mt-2 heading-md text-ink">Chinese New Year Increment</h3>
           <p class="mt-2 text-sm text-body leading-relaxed">
             Everyone adds <strong class="font-medium text-ink">1 year</strong> on Chinese New Year (<span lang="zh-Hans">春节</span>),
-            not on their personal birthday.
+            such as {CURRENT_LUNAR_YEAR.cnyDate} in {CURRENT_LUNAR_YEAR.year}, not on their personal birthday.
           </p>
         </article>
 
@@ -95,7 +112,9 @@ const structuredData = {
       </h2>
       <p class="mt-2 max-w-2xl text-sm text-body leading-relaxed sm:text-base">
         Because Chinese New Year falls between January 21 and February 20, two people born one day
-        apart in January or February can have different lunar birth years and zodiac signs.
+        apart in January or February can have different lunar birth years and zodiac signs—an
+        important detail for {CURRENT_LUNAR_YEAR.year} lunar age calculations and traditional
+        cultural customs.
       </p>
 
       <div class="mt-6 overflow-x-auto rounded-[12px] border border-hairline bg-canvas-elevated">
