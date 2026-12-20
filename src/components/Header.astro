@@ -8,11 +8,12 @@ const { currentPath } = Astro.props;
 const navLinks = [
   { href: '/', label: 'Calculator' },
   { href: '/how-it-works', label: 'How It Works' },
-  { href: '/faq', label: 'FAQ' },
+  { href: '/#faq', label: 'FAQ' },
   { href: '/about', label: 'About' },
 ];
 
 function isActive(href: string, current: string): boolean {
+  if (href.includes('#')) return false;
   if (href === '/') return current === '/' || current === '';
   return current.replace(/\/$/, '') === href;
 }
@@ -228,6 +229,12 @@ function isActive(href: string, current: string): boolean {
     menuBtn.addEventListener('click', () => {
       const currentlyOpen = menuBtn.getAttribute('aria-expanded') === 'true';
       setOpen(!currentlyOpen);
+    });
+
+    menu.querySelectorAll('a[href*="#"]').forEach((link) => {
+      link.addEventListener('click', () => {
+        setOpen(false);
+      });
     });
 
     document.addEventListener('keydown', (e) => {

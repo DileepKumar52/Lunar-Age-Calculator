@@ -7,7 +7,66 @@ const CURRENT_LUNAR_YEAR = {
   zodiac: 'Horse',
   ganZhi: '丙午',
   cnyDate: 'February 17, 2026',
+  endDate: 'February 5, 2027',
 };
+
+const faqs = [
+  {
+    question: 'What is my Chinese lunar age (虚岁 / Xūsuì) and how old am I in lunar years?',
+    answer:
+      'Your Chinese lunar age (虚岁, Xūsuì) is your traditional age counted in Chinese lunar calendar years rather than completed solar years. You start at 1 sui (虚岁) at birth and gain 1 year on each Chinese New Year, so your lunar age is always 1 or 2 years higher than your Western age. Enter your birth date in our Lunar Age Calculator to see your exact completed sui plus elapsed lunar months, weeks, and days.',
+  },
+  {
+    question: 'What is a Lunar Age Calculator and how do I find my lunar age by date of birth?',
+    answer:
+      'A Lunar Age Calculator converts your Gregorian (solar) date of birth and a target date into the traditional Chinese lunisolar calendar, then calculates your Xūsuì age. To find your lunar age, select your birth date and either today’s date or a custom “as of” date—our calculator automatically checks Chinese New Year boundaries and displays both your traditional lunar age and exact Western age.',
+  },
+  {
+    question: 'What is the formula for calculating Chinese lunar age vs. Western age?',
+    answer:
+      'The formula for traditional Chinese lunar age is: Lunar Age = (Target Chinese Lunar Year − Birth Chinese Lunar Year) + 1. By contrast, Western (Gregorian) age counts completed calendar years, months, weeks, and days elapsed from your exact birth date to the target date.',
+  },
+  {
+    question: `What Chinese lunar year are we in (${CURRENT_LUNAR_YEAR.year})?`,
+    answer:
+      `Chinese Lunar Year ${CURRENT_LUNAR_YEAR.year} is the Year of the ${CURRENT_LUNAR_YEAR.zodiac} (${CURRENT_LUNAR_YEAR.ganZhi}), which began on Chinese New Year (${CURRENT_LUNAR_YEAR.cnyDate}) and runs through ${CURRENT_LUNAR_YEAR.endDate}. Any Gregorian date in ${CURRENT_LUNAR_YEAR.year} before ${CURRENT_LUNAR_YEAR.cnyDate} belongs to the previous lunar year.`,
+  },
+  {
+    question: 'How do you calculate a Chinese lunar year?',
+    answer:
+      'A Chinese lunar year begins on Chinese New Year (the first day of the first lunar month, falling between January 21 and February 20) and ends on the day before the next Chinese New Year. Because lunar months follow moon phases (29 or 30 days), the calendar cannot be approximated by subtracting Gregorian years alone—our calculator uses astronomical lunisolar rules via lunar-javascript.',
+  },
+  {
+    question: 'Why is my Chinese lunar age 1 or 2 years older than my Western age?',
+    answer:
+      'Two rules create the difference: first, traditional Chinese age reckoning counts a newborn as 1 year old at birth (rather than 0). Second, everyone gains a year on Chinese New Year instead of on their personal birthday. Before your birthday in a given year—or if you were born just before Chinese New Year—your lunar age is 2 years higher than your Western age; otherwise, it is 1 year higher.',
+  },
+  {
+    question: 'What is the difference between a lunar birthday and a Gregorian birthday?',
+    answer:
+      'A Gregorian birthday falls on the same solar calendar date every year (such as June 15). A Chinese lunar birthday falls on the same lunar month and lunar day (for example, the 5th day of the 5th lunar month), which shifts across different Gregorian dates each year because the lunar year is typically 354 or 355 days long—or 383–385 days in a leap-month year.',
+  },
+  {
+    question: 'How do you calculate a mother’s lunar age for traditional baby gender prediction charts?',
+    answer:
+      'In traditional Chinese folklore, the Chinese Gender Prediction Chart uses the mother’s Chinese lunar age (虚岁) at conception and the lunar month of conception. You can calculate the mother’s lunar age by entering her date of birth and setting the “Calculate As Of Date” to the conception date. Please note that traditional baby gender charts are a cultural custom for entertainment only and have no scientific or medical accuracy for predicting a baby’s sex.',
+  },
+  {
+    question: 'Do Chinese leap months affect my lunar age?',
+    answer:
+      'No. A Chinese leap month (闰月) is an extra month inserted within an existing lunar year roughly every 2 to 3 years to keep the lunar calendar aligned with the seasons. It does not change the lunar year count used for Xūsuì, though our calculator accurately includes leap months when counting elapsed lunar months within your current age period.',
+  },
+  {
+    question: 'How accurate is the Chinese lunar calendar in this calculator?',
+    answer:
+      'Calendar conversions are powered by lunar-javascript, which models the traditional Chinese lunisolar calendar—including exact Chinese New Year dates, 29- and 30-day lunar months, leap months, and Heavenly Stems and Earthly Branches (干支)—across Gregorian dates from January 1, 1900 through December 31, 2100.',
+  },
+  {
+    question: 'Is my birth date stored or sent to a server?',
+    answer:
+      'No. All calendar conversions and age calculations run locally in your browser. Your birth date is never transmitted to or stored on any backend server.',
+  },
+];
 
 const structuredData = [
   {
@@ -31,6 +90,18 @@ const structuredData = [
     '@type': 'WebSite',
     name: 'Chinese Lunar Age Calculator',
     url: 'https://chineselunaragecalculator.com/',
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: faqs.map((item) => ({
+      '@type': 'Question',
+      name: item.question,
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: item.answer,
+      },
+    })),
   },
 ];
 ---
@@ -152,11 +223,55 @@ const structuredData = [
           Read Calculation Method
         </a>
         <a
-          href="/faq"
+          href="/#faq"
           class="btn-press inline-flex h-11 w-full sm:w-auto items-center justify-center rounded-[100px] border border-hairline bg-canvas-elevated px-5 text-base font-medium text-ink hover:border-faint hover:bg-hairline-soft focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-link"
         >
           Browse Lunar Age FAQs
         </a>
+      </div>
+    </section>
+
+    <section id="faq" aria-labelledby="faq-heading" class="pt-20 sm:pt-24">
+      <div class="max-w-3xl">
+        <p class="mono-eyebrow text-mute">FAQ</p>
+        <h2 id="faq-heading" class="mt-2 heading-lg text-ink">
+          Frequently Asked Questions
+        </h2>
+        <p class="mt-2 text-sm text-body leading-relaxed sm:text-base">
+          Clear answers to common questions about calculating traditional Chinese lunar age
+          (<span lang="zh-Hans">虚岁</span>, Xūsuì) by date of birth, Chinese New Year boundaries,
+          and how it compares to Western age. For step-by-step math, see{' '}
+          <a
+            href="/how-it-works"
+            class="text-link hover:text-link-deep underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-link rounded-[6px]"
+          >
+            How It Works
+          </a>.
+        </p>
+
+        <div class="mt-8 space-y-3">
+          {
+            faqs.map((faq, index) => (
+              <details
+                open={index === 0}
+                class="group rounded-[12px] border border-hairline bg-canvas-elevated transition-colors hover:border-faint open:border-faint open:whisper-shadow"
+              >
+                <summary class="flex cursor-pointer list-none items-center justify-between gap-4 px-5 py-4 text-left text-base font-medium text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-link rounded-[12px]">
+                  <span>{faq.question}</span>
+                  <span
+                    aria-hidden="true"
+                    class="shrink-0 font-mono text-mute transition-transform duration-200 group-open:rotate-45 text-lg leading-none"
+                  >
+                    +
+                  </span>
+                </summary>
+                <div class="border-t border-hairline px-5 py-4 text-sm text-body leading-relaxed">
+                  {faq.answer}
+                </div>
+              </details>
+            ))
+          }
+        </div>
       </div>
     </section>
   </div>

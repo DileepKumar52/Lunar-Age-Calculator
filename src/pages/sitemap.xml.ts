@@ -5,7 +5,6 @@ const SITE_ORIGIN = 'https://chineselunaragecalculator.com';
 const INDEXABLE_ROUTES = [
   { path: '/', changefreq: 'weekly', priority: '1.0' },
   { path: '/how-it-works', changefreq: 'monthly', priority: '0.8' },
-  { path: '/faq', changefreq: 'monthly', priority: '0.8' },
   { path: '/about', changefreq: 'monthly', priority: '0.6' },
   { path: '/contact', changefreq: 'yearly', priority: '0.5' },
   { path: '/privacy-policy', changefreq: 'yearly', priority: '0.3' },
