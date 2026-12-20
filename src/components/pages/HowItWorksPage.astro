@@ -1,0 +1,128 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import {
+  SITE_ORIGIN,
+  getTranslations,
+  localizedFaqHref,
+  localizedPath,
+  type Lang,
+} from '../../i18n/index.ts';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = getTranslations(lang);
+const p = t.howItWorks;
+
+const structuredData = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    {
+      '@type': 'ListItem',
+      position: 1,
+      name: t.siteName,
+      item: `${SITE_ORIGIN}${localizedPath(lang, '')}`,
+    },
+    {
+      '@type': 'ListItem',
+      position: 2,
+      name: p.breadcrumb,
+      item: `${SITE_ORIGIN}${localizedPath(lang, 'how-it-works')}`,
+    },
+  ],
+};
+---
+
+<Layout
+  lang={lang}
+  routeSlug="how-it-works"
+  title={p.seoTitle}
+  description={p.seoDescription}
+  structuredData={structuredData}
+>
+  <article class="mx-auto max-w-3xl px-4 py-14 sm:px-6 sm:py-20">
+    <p class="mono-eyebrow text-mute">{p.eyebrow}</p>
+    <h1 class="mt-2 display-xl text-ink">{p.h1}</h1>
+    <p class="mt-4 text-base text-body leading-relaxed sm:text-lg">{p.lead}</p>
+
+    <section aria-labelledby="formula-heading" class="mt-12">
+      <p class="mono-eyebrow text-mute">{p.formulaEyebrow}</p>
+      <h2 id="formula-heading" class="mt-2 heading-lg text-ink">{p.formulaHeading}</h2>
+      <p class="mt-3 text-base text-body leading-relaxed">{p.formulaIntro}</p>
+
+      <ol class="mt-6 space-y-4">
+        {
+          p.steps.map((step) => (
+            <li class="rounded-[12px] border border-hairline bg-canvas-elevated p-6">
+              <p class="mono-eyebrow text-mute">{step.num}</p>
+              <h3 class="mt-1.5 heading-md text-ink">{step.title}</h3>
+              <p class="mt-2 text-sm text-body leading-relaxed">{step.body}</p>
+              {step.formula && (
+                <pre class="mt-3 overflow-x-auto rounded-[12px] border border-hairline bg-canvas px-4 py-3 font-mono text-sm text-ink"><code>{step.formula}</code></pre>
+              )}
+              {step.note && (
+                <p class="mt-3 text-sm text-body leading-relaxed">{step.note}</p>
+              )}
+            </li>
+          ))
+        }
+      </ol>
+    </section>
+
+    <section aria-labelledby="comparison-heading" class="mt-14">
+      <p class="mono-eyebrow text-mute">{p.comparisonEyebrow}</p>
+      <h2 id="comparison-heading" class="mt-2 heading-lg text-ink">{p.comparisonHeading}</h2>
+      <div class="mt-5 overflow-x-auto rounded-[12px] border border-hairline bg-canvas-elevated">
+        <table class="w-full text-left text-sm">
+          <thead class="border-b border-hairline bg-hairline-soft/70 text-xs font-medium text-ink">
+            <tr>
+              {p.comparisonHeaders.map((head) => <th scope="col" class="px-4 py-3">{head}</th>)}
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-hairline">
+            {
+              p.comparisonRows.map((row) => (
+                <tr>
+                  <th scope="row" class="px-4 py-3 font-medium text-ink">{row[0]}</th>
+                  <td class="px-4 py-3 text-ink">{row[1]}</td>
+                  <td class="px-4 py-3 text-body">{row[2]}</td>
+                </tr>
+              ))
+            }
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section aria-labelledby="leap-months-heading" class="mt-14">
+      <p class="mono-eyebrow text-mute">{p.leapEyebrow}</p>
+      <h2 id="leap-months-heading" class="mt-2 heading-lg text-ink">{p.leapHeading}</h2>
+      <p class="mt-3 text-base text-body leading-relaxed">
+        {p.leapBodyPrefix}
+        <a
+          href={localizedFaqHref(lang)}
+          class="text-link hover:text-link-deep underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-link rounded-[6px]"
+        >
+          {p.leapFaqLink}
+        </a>
+        {p.leapBodySuffix}
+      </p>
+    </section>
+
+    <div class="mt-14 rounded-[16px] border border-hairline bg-canvas-elevated p-6 sm:p-8 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+      <div>
+        <h2 class="heading-md text-ink">{p.ctaHeading}</h2>
+        <p class="mt-1 text-sm text-body">{p.ctaBody}</p>
+      </div>
+      <a
+        href={localizedPath(lang, '')}
+        class="btn-press inline-flex h-11 w-full sm:w-auto items-center justify-center rounded-[100px] bg-primary px-5 text-base font-medium text-on-primary hover:bg-primary/90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-link shrink-0"
+      >
+        {p.ctaBtn}
+      </a>
+    </div>
+  </article>
+</Layout>

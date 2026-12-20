@@ -1,0 +1,46 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import { getTranslations, type Lang } from '../../i18n/index.ts';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = getTranslations(lang);
+const p = t.terms;
+---
+
+<Layout
+  lang={lang}
+  routeSlug="terms-and-conditions"
+  title={p.seoTitle}
+  description={p.seoDescription}
+>
+  <article class="mx-auto max-w-3xl px-4 py-14 sm:px-6 sm:py-20">
+    <p class="mono-eyebrow text-mute">{p.eyebrow}</p>
+    <h1 class="mt-2 display-xl text-ink">{p.h1}</h1>
+    <p class="mt-3 font-mono text-xs text-mute">{p.effectiveDate}</p>
+
+    <div class="mt-10 space-y-6 text-base text-body leading-relaxed">
+      {
+        p.sections.map((section) => (
+          <section class="rounded-[12px] border border-hairline bg-canvas-elevated p-6">
+            <h2 class="heading-md text-ink">{section.title}</h2>
+            <p class="mt-2 text-sm sm:text-base">
+              {section.body}
+              {section.isContact && (
+                <a
+                  href="mailto:hello@chineselunaragecalculator.com"
+                  class="break-all sm:break-normal text-link hover:text-link-deep underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-link rounded-[6px]"
+                >
+                  hello@chineselunaragecalculator.com
+                </a>
+              )}
+            </p>
+          </section>
+        ))
+      }
+    </div>
+  </article>
+</Layout>

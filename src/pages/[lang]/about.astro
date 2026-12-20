@@ -1,0 +1,12 @@
+---
+import AboutPage from '../../components/pages/AboutPage.astro';
+import { NON_DEFAULT_LANGS, type Lang } from '../../i18n/index.ts';
+
+export function getStaticPaths() {
+  return NON_DEFAULT_LANGS.map((lang) => ({ params: { lang } }));
+}
+
+const { lang } = Astro.params as { lang: Lang };
+---
+
+<AboutPage lang={lang} />

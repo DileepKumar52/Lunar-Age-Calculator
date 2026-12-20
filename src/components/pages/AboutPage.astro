@@ -1,0 +1,94 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import {
+  SITE_ORIGIN,
+  getTranslations,
+  localizedFaqHref,
+  localizedPath,
+  type Lang,
+} from '../../i18n/index.ts';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = getTranslations(lang);
+const p = t.about;
+
+const structuredData = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    {
+      '@type': 'ListItem',
+      position: 1,
+      name: t.siteName,
+      item: `${SITE_ORIGIN}${localizedPath(lang, '')}`,
+    },
+    {
+      '@type': 'ListItem',
+      position: 2,
+      name: p.breadcrumb,
+      item: `${SITE_ORIGIN}${localizedPath(lang, 'about')}`,
+    },
+  ],
+};
+---
+
+<Layout
+  lang={lang}
+  routeSlug="about"
+  title={p.seoTitle}
+  description={p.seoDescription}
+  structuredData={structuredData}
+>
+  <article class="mx-auto max-w-3xl px-4 py-14 sm:px-6 sm:py-20">
+    <p class="mono-eyebrow text-mute">{p.eyebrow}</p>
+    <h1 class="mt-2 display-xl text-ink">{p.h1}</h1>
+    <p class="mt-4 text-base text-body leading-relaxed sm:text-lg">{p.lead}</p>
+
+    <section class="mt-12 space-y-8 text-base text-body leading-relaxed">
+      <div class="rounded-[12px] border border-hairline bg-canvas-elevated p-6">
+        <h2 class="heading-md text-ink">{p.whyHeading}</h2>
+        <p class="mt-3">{p.whyP1}</p>
+        <p class="mt-3">
+          {p.whyP2Prefix}
+          <a
+            href={localizedPath(lang, 'how-it-works')}
+            class="text-link hover:text-link-deep underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-link rounded-[6px]"
+          >
+            {p.whyMethodLink}
+          </a>
+          {p.whyOr}
+          <a
+            href={localizedFaqHref(lang)}
+            class="text-link hover:text-link-deep underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-link rounded-[6px]"
+          >
+            {p.whyFaqLink}
+          </a>.
+        </p>
+      </div>
+
+      <div class="rounded-[12px] border border-hairline bg-canvas-elevated p-6">
+        <h2 class="heading-md text-ink">{p.privacyHeading}</h2>
+        <p class="mt-3">{p.privacyBody}</p>
+      </div>
+    </section>
+
+    <div class="mt-10 flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-3">
+      <a
+        href={localizedPath(lang, '')}
+        class="btn-press inline-flex h-11 w-full sm:w-auto items-center justify-center rounded-[100px] bg-primary px-5 text-base font-medium text-on-primary hover:bg-primary/90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-link"
+      >
+        {p.ctaCalc}
+      </a>
+      <a
+        href={localizedPath(lang, 'contact')}
+        class="btn-press inline-flex h-11 w-full sm:w-auto items-center justify-center rounded-[100px] border border-hairline bg-canvas-elevated px-5 text-base font-medium text-ink hover:border-faint hover:bg-hairline-soft focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-link"
+      >
+        {p.ctaContact}
+      </a>
+    </div>
+  </article>
+</Layout>

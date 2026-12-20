@@ -1,4 +1,26 @@
 ---
+import { LANG_META, getTranslations, type Lang } from '../i18n/index.ts';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = getTranslations(lang);
+const c = t.calculator;
+const intlLocale = LANG_META[lang].intlLocale;
+
+const calcClientConfig = {
+  intlLocale,
+  copySummary: c.copySummary,
+  copied: c.copied,
+  copyUnavailable: c.copyUnavailable,
+  leapPrefix: c.leapPrefix,
+  units: c.units,
+  zodiacs: c.zodiacs,
+  templates: c.templates,
+  errors: c.errors,
+};
 ---
 
 <section
@@ -7,19 +29,19 @@
 >
   <div class="flex flex-col gap-1 sm:flex-row sm:items-baseline sm:justify-between border-b border-hairline pb-4">
     <div>
-      <p class="mono-eyebrow text-mute">Calculator</p>
+      <p class="mono-eyebrow text-mute">{c.eyebrow}</p>
       <h2 id="calculator-heading" class="mt-1 heading-md text-ink">
-        Calculate Your Chinese Lunar Age
+        {c.heading}
       </h2>
     </div>
-    <p class="font-mono text-xs text-mute tabular-nums">Range: 1900–2100</p>
+    <p class="font-mono text-xs text-mute tabular-nums">{c.rangeLabel}</p>
   </div>
 
   <form id="lunar-age-form" novalidate class="mt-5 space-y-5">
     <div class="grid gap-4 sm:grid-cols-2">
       <div class="min-w-0">
         <label for="birth-date" class="block text-sm font-medium tracking-[-0.02em] text-ink">
-          Date of Birth
+          {c.birthDateLabel}
         </label>
         <input
           id="birth-date"
@@ -31,20 +53,20 @@
           required
           class="mt-1.5 block h-11 w-full min-w-0 rounded-[6px] border border-hairline bg-canvas-elevated px-3 py-2 text-base text-ink tabular-nums transition-colors hover:border-faint focus-visible:border-link focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-link disabled:opacity-50 disabled:cursor-not-allowed"
         />
-        <p class="mt-1.5 text-xs text-mute">Gregorian (solar) birth date</p>
+        <p class="mt-1.5 text-xs text-mute">{c.birthDateHelp}</p>
       </div>
 
       <div class="min-w-0">
         <div class="flex items-center justify-between gap-2">
           <label for="target-date" class="block text-sm font-medium tracking-[-0.02em] text-ink">
-            Calculate As Of Date
+            {c.targetDateLabel}
           </label>
           <button
             id="reset-today-btn"
             type="button"
-            class="min-h-7 px-1 text-xs font-medium text-link hover:text-link-deep underline-offset-2 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-link rounded-[6px] cursor-pointer"
+            class="min-h-9 sm:min-h-7 px-2 sm:px-1 text-xs font-medium text-link hover:text-link-deep underline-offset-2 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-link rounded-[6px] cursor-pointer"
           >
-            Use Today
+            {c.useToday}
           </button>
         </div>
         <input
@@ -57,7 +79,7 @@
           required
           class="mt-1.5 block h-11 w-full min-w-0 rounded-[6px] border border-hairline bg-canvas-elevated px-3 py-2 text-base text-ink tabular-nums transition-colors hover:border-faint focus-visible:border-link focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-link disabled:opacity-50 disabled:cursor-not-allowed"
         />
-        <p class="mt-1.5 text-xs text-mute">Defaults to today&rsquo;s date</p>
+        <p class="mt-1.5 text-xs text-mute">{c.targetDateHelp}</p>
       </div>
     </div>
 
@@ -76,30 +98,30 @@
           type="submit"
           class="btn-press inline-flex h-11 flex-1 sm:flex-initial items-center justify-center rounded-[6px] bg-primary px-4 text-sm font-medium text-on-primary hover:bg-primary/90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-link disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer"
         >
-          Calculate Lunar Age
+          {c.calculateBtn}
         </button>
         <button
           id="clear-btn"
           type="button"
           class="btn-press inline-flex h-11 items-center justify-center rounded-[6px] border border-hairline bg-canvas-elevated px-4 text-sm font-medium text-ink hover:border-faint hover:bg-hairline-soft focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-link disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer"
         >
-          Clear
+          {c.clearBtn}
         </button>
       </div>
 
       <div class="flex flex-wrap items-center gap-1.5 text-xs text-mute">
-        <span>Try boundary:</span>
+        <span>{c.tryBoundary}</span>
         <button
           type="button"
           data-preset-dob="1990-01-26"
-          class="preset-btn btn-press inline-flex h-8 items-center rounded-[6px] border border-hairline bg-canvas px-2.5 font-mono text-xs font-medium text-ink hover:border-faint hover:bg-hairline-soft focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-link cursor-pointer tabular-nums"
+          class="preset-btn btn-press inline-flex h-9 sm:h-8 items-center rounded-[6px] border border-hairline bg-canvas px-2.5 font-mono text-xs font-medium text-ink hover:border-faint hover:bg-hairline-soft focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-link cursor-pointer tabular-nums"
         >
           1990-01-26
         </button>
         <button
           type="button"
           data-preset-dob="1990-01-27"
-          class="preset-btn btn-press inline-flex h-8 items-center rounded-[6px] border border-hairline bg-canvas px-2.5 font-mono text-xs font-medium text-ink hover:border-faint hover:bg-hairline-soft focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-link cursor-pointer tabular-nums"
+          class="preset-btn btn-press inline-flex h-9 sm:h-8 items-center rounded-[6px] border border-hairline bg-canvas px-2.5 font-mono text-xs font-medium text-ink hover:border-faint hover:bg-hairline-soft focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-link cursor-pointer tabular-nums"
         >
           1990-01-27
         </button>
@@ -116,18 +138,18 @@
       <div class="min-w-0 rounded-[12px] border border-hairline bg-canvas p-5 flex flex-col justify-between">
         <div>
           <p class="mono-eyebrow text-mute">
-            Traditional Chinese Lunar Age (<span lang="zh-Hans">虚岁</span>, Xūsuì)
+            {c.lunarAgeEyebrow}
           </p>
-          <div class="mt-2 flex items-baseline gap-2.5">
+          <div class="mt-2 flex flex-wrap items-baseline gap-x-2.5 gap-y-1">
             <p id="res-lunar-age" class="text-4xl font-semibold tracking-[-0.04em] text-ink tabular-nums sm:text-5xl">
               —
             </p>
-            <span class="text-base font-medium text-body">sui (<span lang="zh-Hans">虚岁</span>)</span>
+            <span class="text-base font-medium text-body">{c.suiUnit}</span>
           </div>
         </div>
 
         <div class="mt-4 border-t border-hairline pt-3.5">
-          <p class="text-xs font-medium text-mute">Elapsed in current traditional age period</p>
+          <p class="text-xs font-medium text-mute">{c.elapsedLabel}</p>
           <p id="res-lunar-elapsed" class="mt-1 text-sm font-medium text-ink tabular-nums break-words">
             —
           </p>
@@ -138,16 +160,16 @@
       <div class="min-w-0 rounded-[12px] border border-hairline bg-canvas-elevated p-5 flex flex-col justify-between">
         <div>
           <p class="mono-eyebrow text-mute">
-            Western Age (<span lang="zh-Hans">周岁</span>, Gregorian)
+            {c.westernAgeEyebrow}
           </p>
-          <div class="mt-2 flex items-baseline gap-2.5">
+          <div class="mt-2 flex flex-wrap items-baseline gap-x-2.5 gap-y-1">
             <p id="res-western-age" class="text-3xl font-semibold tracking-[-0.03em] text-ink tabular-nums sm:text-4xl">
               —
             </p>
           </div>
 
           <div class="mt-4 border-t border-hairline pt-3.5">
-            <p class="text-xs font-medium text-mute">Exact Gregorian breakdown</p>
+            <p class="text-xs font-medium text-mute">{c.westernBreakdownLabel}</p>
             <p id="res-western-breakdown" class="mt-1 text-sm font-medium text-ink tabular-nums break-words">
               —
             </p>
@@ -160,22 +182,22 @@
           type="button"
           class="btn-press mt-4 inline-flex h-10 sm:h-8 w-full items-center justify-center rounded-[6px] border border-hairline bg-canvas-elevated px-3 text-xs font-medium text-ink hover:border-faint hover:bg-hairline-soft focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-link disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer"
         >
-          Copy Summary
+          {c.copySummary}
         </button>
       </div>
     </div>
 
     <dl class="mt-4 grid gap-3 sm:grid-cols-3 text-sm">
       <div class="min-w-0 rounded-[12px] border border-hairline bg-canvas-elevated p-4">
-        <dt class="text-xs font-medium text-mute">Chinese Lunar Birth Date</dt>
+        <dt class="text-xs font-medium text-mute">{c.lunarDobLabel}</dt>
         <dd id="res-lunar-dob" class="mt-1.5 font-medium text-ink tabular-nums break-words"></dd>
       </div>
       <div class="min-w-0 rounded-[12px] border border-hairline bg-canvas-elevated p-4">
-        <dt class="text-xs font-medium text-mute">Birth Year Zodiac &amp; Stem-Branch</dt>
+        <dt class="text-xs font-medium text-mute">{c.zodiacLabel}</dt>
         <dd id="res-zodiac" class="mt-1.5 font-medium text-ink break-words"></dd>
       </div>
       <div class="min-w-0 rounded-[12px] border border-hairline bg-canvas-elevated p-4">
-        <dt class="text-xs font-medium text-mute">Next Lunar Age Increment</dt>
+        <dt class="text-xs font-medium text-mute">{c.nextCnyLabel}</dt>
         <dd id="res-next-cny" class="mt-1.5 font-medium text-ink tabular-nums break-words"></dd>
       </div>
     </dl>
@@ -188,8 +210,31 @@
   </div>
 </section>
 
+<script type="application/json" id="calc-i18n" set:html={JSON.stringify(calcClientConfig)} />
+
 <script>
-  import { calculateLunarAgeReport, type LunarAgeReport } from '../lib/lunar-age.ts';
+  import { calculateLunarAgeReport, type CalculationErrorCode, type LunarAgeReport } from '../lib/lunar-age.ts';
+
+  interface CalcI18n {
+    intlLocale: string;
+    copySummary: string;
+    copied: string;
+    copyUnavailable: string;
+    leapPrefix: string;
+    units: {
+      year: [string, string];
+      month: [string, string];
+      lunarMonth: [string, string];
+      week: [string, string];
+      day: [string, string];
+    };
+    zodiacs: Record<string, string>;
+    templates: Record<string, string>;
+    errors: Record<CalculationErrorCode, string>;
+  }
+
+  const i18nEl = document.getElementById('calc-i18n');
+  const i18n: CalcI18n = i18nEl ? JSON.parse(i18nEl.textContent || '{}') : ({} as CalcI18n);
 
   const form = document.getElementById('lunar-age-form') as HTMLFormElement | null;
   const birthInput = document.getElementById('birth-date') as HTMLInputElement | null;
@@ -211,16 +256,22 @@
   const resNextCny = document.getElementById('res-next-cny');
   const resBoundaryNote = document.getElementById('res-boundary-note');
 
-  function pluralize(value: number, singular: string, plural = `${singular}s`): string {
-    return `${value} ${value === 1 ? singular : plural}`;
-  }
-
-  const dateFormatter = new Intl.DateTimeFormat('en-US', {
+  const dateFormatter = new Intl.DateTimeFormat(i18n.intlLocale || 'en-US', {
     year: 'numeric',
     month: 'long',
     day: 'numeric',
     timeZone: 'UTC',
   });
+  const numberFormatter = new Intl.NumberFormat(i18n.intlLocale || 'en-US');
+
+  function formatUnit(value: number, pair: [string, string]): string {
+    const label = value === 1 ? pair[0] : pair[1];
+    return `${numberFormatter.format(value)} ${label}`;
+  }
+
+  function fillTemplate(template: string, vars: Record<string, string | number>): string {
+    return template.replace(/\{(\w+)\}/g, (_, key) => String(vars[key] ?? ''));
+  }
 
   function formatDisplayDate(iso: string): string {
     const [y, m, d] = iso.split('-').map(Number);
@@ -280,49 +331,94 @@
 
     const { birth, target, metrics } = report;
     const { lunarElapsed, westernBreakdown } = metrics;
+    const localZodiac = i18n.zodiacs[birth.zodiacZh] ?? birth.zodiacEn;
+    const listSep = i18n.intlLocale.startsWith('zh') || i18n.intlLocale.startsWith('ja') ? ' ' : ', ';
 
-    resLunarAge.textContent = String(metrics.lunarAge);
+    resLunarAge.textContent = numberFormatter.format(metrics.lunarAge);
     const lunarElapsedText = [
-      pluralize(lunarElapsed.months, 'lunar month'),
-      pluralize(lunarElapsed.weeks, 'week'),
-      pluralize(lunarElapsed.days, 'day'),
-    ].join(', ');
+      formatUnit(lunarElapsed.months, i18n.units.lunarMonth),
+      formatUnit(lunarElapsed.weeks, i18n.units.week),
+      formatUnit(lunarElapsed.days, i18n.units.day),
+    ].join(listSep);
     resLunarElapsed.textContent = lunarElapsedText;
 
     if (lunarElapsed.periodStartType === 'chinese-new-year') {
-      resLunarPeriodNote.textContent = `Elapsed since Chinese New Year (${formatDisplayDate(target.chineseNewYearForLunarYear.iso)}) in Lunar Year ${target.lunarYear}.`;
+      resLunarPeriodNote.textContent = fillTemplate(i18n.templates.periodFromCny, {
+        date: formatDisplayDate(target.chineseNewYearForLunarYear.iso),
+        lunarYear: target.lunarYear,
+      });
     } else {
-      resLunarPeriodNote.textContent = `Elapsed since your lunar birth date (${formatDisplayDate(birth.gregorian.iso)}) in Lunar Year ${target.lunarYear}.`;
+      resLunarPeriodNote.textContent = fillTemplate(i18n.templates.periodFromBirth, {
+        date: formatDisplayDate(birth.gregorian.iso),
+        lunarYear: target.lunarYear,
+      });
     }
 
-    resWesternAge.textContent = pluralize(metrics.westernAge, 'year');
+    resWesternAge.textContent = formatUnit(metrics.westernAge, i18n.units.year);
     const westernBreakdownText = [
-      pluralize(westernBreakdown.years, 'year'),
-      pluralize(westernBreakdown.months, 'month'),
-      pluralize(westernBreakdown.weeks, 'week'),
-      pluralize(westernBreakdown.days, 'day'),
-    ].join(', ');
+      formatUnit(westernBreakdown.years, i18n.units.year),
+      formatUnit(westernBreakdown.months, i18n.units.month),
+      formatUnit(westernBreakdown.weeks, i18n.units.week),
+      formatUnit(westernBreakdown.days, i18n.units.day),
+    ].join(listSep);
     resWesternBreakdown.textContent = westernBreakdownText;
-    resAgeDiff.textContent = `Traditional lunar age is ${pluralize(metrics.ageDifference, 'year')} higher than Western age on ${formatDisplayDate(target.gregorian.iso)}.`;
+    resAgeDiff.textContent = fillTemplate(i18n.templates.ageDiff, {
+      diff: formatUnit(metrics.ageDifference, i18n.units.year),
+      date: formatDisplayDate(target.gregorian.iso),
+    });
 
-    const leapLabel = birth.isLeapMonth ? 'Leap ' : '';
-    resLunarDob.textContent = `Lunar ${birth.lunarYear}, ${leapLabel}Month ${birth.lunarMonth}, Day ${birth.lunarDay} (${birth.lunarMonthInChinese}月${birth.lunarDayInChinese})`;
-    resZodiac.textContent = `Year of the ${birth.zodiacEn} (${birth.ganZhiYear} · ${birth.zodiacZh})`;
-    resNextCny.textContent = `${formatDisplayDate(target.nextChineseNewYear.iso)} (turns ${metrics.lunarAge + 1})`;
+    const leapLabel = birth.isLeapMonth ? i18n.leapPrefix : '';
+    resLunarDob.textContent = fillTemplate(i18n.templates.lunarDate, {
+      year: birth.lunarYear,
+      leap: leapLabel,
+      month: birth.lunarMonth,
+      day: birth.lunarDay,
+      zhMonth: birth.lunarMonthInChinese,
+      zhDay: birth.lunarDayInChinese,
+    });
+    resZodiac.textContent = fillTemplate(i18n.templates.zodiacDisplay, {
+      zodiac: localZodiac,
+      ganZhi: birth.ganZhiYear,
+      zodiacZh: birth.zodiacZh,
+    });
+    resNextCny.textContent = fillTemplate(i18n.templates.nextCny, {
+      date: formatDisplayDate(target.nextChineseNewYear.iso),
+      nextAge: numberFormatter.format(metrics.lunarAge + 1),
+    });
 
     const birthCnyDisplay = formatDisplayDate(birth.chineseNewYearForGregorianYear.iso);
-    if (metrics.bornBeforeChineseNewYear) {
-      resBoundaryNote.textContent = `Chinese New Year in ${birth.gregorian.year} fell on ${birthCnyDisplay}. Because your birth date (${formatDisplayDate(birth.gregorian.iso)}) was before Chinese New Year, your lunar birth year is ${birth.lunarYear} (${birth.zodiacEn}).`;
-    } else {
-      resBoundaryNote.textContent = `Chinese New Year in ${birth.gregorian.year} fell on ${birthCnyDisplay}. Because your birth date (${formatDisplayDate(birth.gregorian.iso)}) was on or after Chinese New Year, your lunar birth year is ${birth.lunarYear} (${birth.zodiacEn}).`;
-    }
+    const boundaryTemplate = metrics.bornBeforeChineseNewYear
+      ? i18n.templates.boundaryBefore
+      : i18n.templates.boundaryOnOrAfter;
+    resBoundaryNote.textContent = fillTemplate(boundaryTemplate, {
+      year: birth.gregorian.year,
+      cnyDate: birthCnyDisplay,
+      birthDate: formatDisplayDate(birth.gregorian.iso),
+      lunarYear: birth.lunarYear,
+      zodiac: localZodiac,
+    });
 
     lastSummaryText = [
-      `Traditional Chinese Lunar Age (Xūsuì): ${metrics.lunarAge} sui (elapsed: ${lunarElapsedText})`,
-      `Western Age (Gregorian): ${westernBreakdownText}`,
-      `Birth Date: ${formatDisplayDate(birth.gregorian.iso)}`,
-      `Lunar Birth Date: Lunar ${birth.lunarYear}, ${leapLabel}Month ${birth.lunarMonth}, Day ${birth.lunarDay} (${birth.zodiacEn})`,
-      `As Of Date: ${formatDisplayDate(target.gregorian.iso)}`,
+      fillTemplate(i18n.templates.summaryTitleLunar, {
+        age: numberFormatter.format(metrics.lunarAge),
+        elapsed: lunarElapsedText,
+      }),
+      fillTemplate(i18n.templates.summaryTitleWestern, {
+        breakdown: westernBreakdownText,
+      }),
+      fillTemplate(i18n.templates.summaryBirth, {
+        date: formatDisplayDate(birth.gregorian.iso),
+      }),
+      fillTemplate(i18n.templates.summaryLunarBirth, {
+        year: birth.lunarYear,
+        leap: leapLabel,
+        month: birth.lunarMonth,
+        day: birth.lunarDay,
+        zodiac: localZodiac,
+      }),
+      fillTemplate(i18n.templates.summaryAsOf, {
+        date: formatDisplayDate(target.gregorian.iso),
+      }),
     ].join('\n');
 
     const wasHidden = resultPanel.classList.contains('hidden');
@@ -360,7 +456,8 @@
     const outcome = calculateLunarAgeReport(birthVal, targetVal);
 
     if (!outcome.ok) {
-      showError(outcome.error.message, outcome.error.field, shouldFocusError);
+      const msg = i18n.errors[outcome.error.code] || outcome.error.message;
+      showError(msg, outcome.error.field, shouldFocusError);
       return;
     }
 
@@ -420,13 +517,12 @@
       if (!lastSummaryText || !copyBtn) return;
       try {
         await navigator.clipboard.writeText(lastSummaryText);
-        const original = copyBtn.textContent;
-        copyBtn.textContent = 'Copied';
+        copyBtn.textContent = i18n.copied;
         setTimeout(() => {
-          copyBtn.textContent = original || 'Copy Summary';
+          copyBtn.textContent = i18n.copySummary;
         }, 1800);
       } catch {
-        copyBtn.textContent = 'Copy unavailable';
+        copyBtn.textContent = i18n.copyUnavailable;
       }
     });
   }

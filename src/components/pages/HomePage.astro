@@ -1,0 +1,187 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import LunarAgeCalculator from '../LunarAgeCalculator.astro';
+import {
+  LANG_META,
+  SITE_ORIGIN,
+  getTranslations,
+  localizedFaqHref,
+  localizedPath,
+  type Lang,
+} from '../../i18n/index.ts';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = getTranslations(lang);
+const h = t.home;
+const pageUrl = `${SITE_ORIGIN}${localizedPath(lang, '')}`;
+const inLanguage = LANG_META[lang].htmlLang;
+
+const structuredData = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'WebApplication',
+    name: t.siteName,
+    url: pageUrl,
+    inLanguage,
+    applicationCategory: 'UtilitiesApplication',
+    operatingSystem: 'Any',
+    browserRequirements: 'Requires JavaScript',
+    description: h.appDescription,
+    offers: {
+      '@type': 'Offer',
+      price: '0',
+      priceCurrency: 'USD',
+    },
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'WebSite',
+    name: t.siteName,
+    url: pageUrl,
+    inLanguage,
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    inLanguage,
+    mainEntity: h.faqs.map((item) => ({
+      '@type': 'Question',
+      name: item.question,
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: item.answer,
+      },
+    })),
+  },
+];
+---
+
+<Layout
+  lang={lang}
+  routeSlug=""
+  title={h.seoTitle}
+  description={h.seoDescription}
+  structuredData={structuredData}
+>
+  <section class="hero-mesh border-b border-hairline">
+    <div class="mx-auto max-w-[1200px] px-4 py-10 sm:px-6 sm:py-16 md:py-20">
+      <div class="mx-auto max-w-3xl text-center">
+        <p class="mono-eyebrow text-mute">{h.heroEyebrow}</p>
+        <h1 class="mt-3 display-xl text-ink">{h.h1}</h1>
+        <p class="mt-4 text-base text-body leading-relaxed sm:text-lg">{h.heroIntro}</p>
+      </div>
+
+      <div class="mx-auto mt-10 max-w-3xl">
+        <LunarAgeCalculator lang={lang} />
+      </div>
+    </div>
+  </section>
+
+  <div class="mx-auto max-w-[1200px] px-4 sm:px-6">
+    <section aria-labelledby="rules-heading" class="pt-20 sm:pt-24">
+      <p class="mono-eyebrow text-mute">{h.rulesEyebrow}</p>
+      <h2 id="rules-heading" class="mt-2 heading-lg text-ink">{h.rulesHeading}</h2>
+      <p class="mt-2 max-w-2xl text-sm text-body leading-relaxed sm:text-base">{h.rulesLead}</p>
+
+      <div class="mt-8 grid gap-4 sm:grid-cols-3">
+        {
+          h.rules.map((rule) => (
+            <article class="rounded-[12px] border border-hairline bg-canvas-elevated p-6 whisper-shadow">
+              <p class="mono-eyebrow text-mute">{rule.num}</p>
+              <h3 class="mt-2 heading-md text-ink">{rule.title}</h3>
+              <p class="mt-2 text-sm text-body leading-relaxed">{rule.body}</p>
+            </article>
+          ))
+        }
+      </div>
+    </section>
+
+    <section aria-labelledby="boundary-example-heading" class="pt-20 sm:pt-24">
+      <p class="mono-eyebrow text-mute">{h.boundaryEyebrow}</p>
+      <h2 id="boundary-example-heading" class="mt-2 heading-lg text-ink">{h.boundaryHeading}</h2>
+      <p class="mt-2 max-w-2xl text-sm text-body leading-relaxed sm:text-base">{h.boundaryLead}</p>
+
+      <div class="mt-6 overflow-x-auto rounded-[12px] border border-hairline bg-canvas-elevated">
+        <table class="w-full text-left text-sm">
+          <thead class="border-b border-hairline bg-hairline-soft/70 text-xs font-medium text-ink">
+            <tr>
+              {h.tableHeaders.map((head) => <th scope="col" class="px-4 py-3">{head}</th>)}
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-hairline">
+            {
+              h.tableRows.map((row) => (
+                <tr>
+                  <td class="px-4 py-3 font-medium text-ink tabular-nums">{row[0]}</td>
+                  <td class="px-4 py-3 text-body tabular-nums">{row[1]}</td>
+                  <td class="px-4 py-3 text-ink tabular-nums">{row[2]}</td>
+                  <td class="px-4 py-3 font-semibold text-ink tabular-nums">{row[3]}</td>
+                </tr>
+              ))
+            }
+          </tbody>
+        </table>
+      </div>
+
+      <div class="mt-8 flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-3">
+        <a
+          href={localizedPath(lang, 'how-it-works')}
+          class="btn-press inline-flex h-11 w-full sm:w-auto items-center justify-center rounded-[100px] bg-primary px-5 text-base font-medium text-on-primary hover:bg-primary/90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-link"
+        >
+          {h.ctaMethod}
+        </a>
+        <a
+          href={localizedFaqHref(lang)}
+          class="btn-press inline-flex h-11 w-full sm:w-auto items-center justify-center rounded-[100px] border border-hairline bg-canvas-elevated px-5 text-base font-medium text-ink hover:border-faint hover:bg-hairline-soft focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-link"
+        >
+          {h.ctaFaq}
+        </a>
+      </div>
+    </section>
+
+    <section id="faq" aria-labelledby="faq-heading" class="pt-20 sm:pt-24">
+      <div class="max-w-3xl">
+        <p class="mono-eyebrow text-mute">{h.faqEyebrow}</p>
+        <h2 id="faq-heading" class="mt-2 heading-lg text-ink">{h.faqHeading}</h2>
+        <p class="mt-2 text-sm text-body leading-relaxed sm:text-base">
+          {h.faqLeadPrefix}
+          <a
+            href={localizedPath(lang, 'how-it-works')}
+            class="text-link hover:text-link-deep underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-link rounded-[6px]"
+          >
+            {h.faqLeadLink}
+          </a>
+          {h.faqLeadSuffix}
+        </p>
+
+        <div class="mt-8 space-y-3">
+          {
+            h.faqs.map((faq, index) => (
+              <details
+                open={index === 0}
+                class="group rounded-[12px] border border-hairline bg-canvas-elevated transition-colors hover:border-faint open:border-faint open:whisper-shadow"
+              >
+                <summary class="flex cursor-pointer list-none items-center justify-between gap-4 px-5 py-4 text-left text-base font-medium text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-link rounded-[12px]">
+                  <span>{faq.question}</span>
+                  <span
+                    aria-hidden="true"
+                    class="shrink-0 font-mono text-mute transition-transform duration-200 group-open:rotate-45 text-lg leading-none"
+                  >
+                    +
+                  </span>
+                </summary>
+                <div class="border-t border-hairline px-5 py-4 text-sm text-body leading-relaxed">
+                  {faq.answer}
+                </div>
+              </details>
+            ))
+          }
+        </div>
+      </div>
+    </section>
+  </div>
+</Layout>

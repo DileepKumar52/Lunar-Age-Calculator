@@ -1,0 +1,115 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import {
+  SITE_ORIGIN,
+  getTranslations,
+  localizedFaqHref,
+  localizedPath,
+  type Lang,
+} from '../../i18n/index.ts';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = getTranslations(lang);
+const p = t.contact;
+
+const structuredData = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    {
+      '@type': 'ListItem',
+      position: 1,
+      name: t.siteName,
+      item: `${SITE_ORIGIN}${localizedPath(lang, '')}`,
+    },
+    {
+      '@type': 'ListItem',
+      position: 2,
+      name: p.breadcrumb,
+      item: `${SITE_ORIGIN}${localizedPath(lang, 'contact')}`,
+    },
+  ],
+};
+---
+
+<Layout
+  lang={lang}
+  routeSlug="contact"
+  title={p.seoTitle}
+  description={p.seoDescription}
+  structuredData={structuredData}
+>
+  <article class="mx-auto max-w-3xl px-4 py-14 sm:px-6 sm:py-20">
+    <p class="mono-eyebrow text-mute">{p.eyebrow}</p>
+    <h1 class="mt-2 display-xl text-ink">{p.h1}</h1>
+    <p class="mt-4 text-base text-body leading-relaxed sm:text-lg">
+      {p.leadPrefix}
+      <a
+        href={localizedFaqHref(lang)}
+        class="text-link hover:text-link-deep underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-link rounded-[6px]"
+      >
+        {p.leadFaqLink}
+      </a>
+      {p.leadSuffix}
+    </p>
+
+    <section class="mt-10 rounded-[16px] border border-hairline bg-canvas-elevated p-6 sm:p-8">
+      <p class="mono-eyebrow text-mute">{p.cardEyebrow}</p>
+      <h2 class="mt-1.5 heading-md text-ink">{p.cardHeading}</h2>
+      <p class="mt-2 text-sm text-body leading-relaxed">{p.cardIntro}</p>
+      <div class="mt-4 flex flex-wrap items-center gap-3">
+        <a
+          href="mailto:hello@chineselunaragecalculator.com"
+          class="break-all text-base font-medium text-link hover:text-link-deep underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-link rounded-[6px]"
+        >
+          hello@chineselunaragecalculator.com
+        </a>
+        <button
+          id="copy-email-btn"
+          type="button"
+          data-copy-label={p.copyEmail}
+          data-copied-label={p.copied}
+          data-unavailable-label={p.copyUnavailable}
+          class="btn-press inline-flex h-10 sm:h-8 items-center justify-center rounded-[6px] border border-hairline bg-canvas px-3 text-xs font-medium text-ink hover:border-faint hover:bg-hairline-soft focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-link disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer"
+        >
+          {p.copyEmail}
+        </button>
+      </div>
+
+      <p class="mt-5 text-xs text-mute leading-relaxed">{p.cardNote}</p>
+    </section>
+
+    <div class="mt-10">
+      <a
+        href={localizedPath(lang, '')}
+        class="btn-press inline-flex h-11 w-full sm:w-auto items-center justify-center rounded-[100px] bg-primary px-5 text-base font-medium text-on-primary hover:bg-primary/90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-link"
+      >
+        {p.ctaBack}
+      </a>
+    </div>
+  </article>
+</Layout>
+
+<script>
+  const btn = document.getElementById('copy-email-btn');
+  if (btn) {
+    const defaultLabel = btn.getAttribute('data-copy-label') || 'Copy Email';
+    const copiedLabel = btn.getAttribute('data-copied-label') || 'Copied';
+    const unavailableLabel = btn.getAttribute('data-unavailable-label') || 'Copy unavailable';
+    btn.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText('hello@chineselunaragecalculator.com');
+        btn.textContent = copiedLabel;
+        setTimeout(() => {
+          btn.textContent = defaultLabel;
+        }, 1800);
+      } catch {
+        btn.textContent = unavailableLabel;
+      }
+    });
+  }
+</script>

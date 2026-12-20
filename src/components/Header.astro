@@ -1,29 +1,45 @@
 ---
+import {
+  LANG_META,
+  SUPPORTED_LANGS,
+  getTranslations,
+  localizedFaqHref,
+  localizedPath,
+  type Lang,
+  type RouteSlug,
+} from '../i18n/index.ts';
+
 interface Props {
+  lang: Lang;
+  routeSlug: RouteSlug;
   currentPath: string;
 }
 
-const { currentPath } = Astro.props;
+const { lang, routeSlug, currentPath } = Astro.props;
+const t = getTranslations(lang);
 
 const navLinks = [
-  { href: '/', label: 'Calculator' },
-  { href: '/how-it-works', label: 'How It Works' },
-  { href: '/#faq', label: 'FAQ' },
-  { href: '/about', label: 'About' },
+  { href: localizedPath(lang, ''), label: t.nav.calculator },
+  { href: localizedPath(lang, 'how-it-works'), label: t.nav.howItWorks },
+  { href: localizedFaqHref(lang), label: t.nav.faq },
+  { href: localizedPath(lang, 'about'), label: t.nav.about },
 ];
+
+const contactHref = localizedPath(lang, 'contact');
 
 function isActive(href: string, current: string): boolean {
   if (href.includes('#')) return false;
-  if (href === '/') return current === '/' || current === '';
-  return current.replace(/\/$/, '') === href;
+  const normalizedCurrent = current === '/' ? '/' : current.replace(/\/+$/, '');
+  const normalizedHref = href === '/' ? '/' : href.replace(/\/+$/, '');
+  return normalizedCurrent === normalizedHref;
 }
 ---
 
 <header class="sticky top-0 z-30 border-b border-hairline bg-canvas/90 backdrop-blur-md">
-  <div class="mx-auto flex max-w-[1200px] items-center justify-between gap-3 px-4 py-3 sm:px-6">
+  <div class="mx-auto flex max-w-[1200px] items-center justify-between gap-2 px-4 py-3 sm:px-6">
     <a
-      href="/"
-      class="flex min-w-0 items-center gap-2.5 rounded-[6px] text-ink font-semibold tracking-tight focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-link"
+      href={localizedPath(lang, '')}
+      class="flex min-w-0 items-center gap-2 rounded-[6px] text-ink font-semibold tracking-tight focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-link"
     >
       <span
         aria-hidden="true"
@@ -31,11 +47,11 @@ function isActive(href: string, current: string): boolean {
       >
         虚
       </span>
-      <span class="truncate text-sm sm:text-base tracking-[-0.02em]">Lunar Age Calculator</span>
+      <span class="truncate text-sm sm:text-base tracking-[-0.02em]">{t.brandShort}</span>
     </a>
 
-    <div class="flex items-center gap-2 sm:gap-3 shrink-0">
-      <nav aria-label="Primary navigation" class="hidden md:flex items-center gap-1">
+    <div class="flex items-center gap-1.5 sm:gap-2.5 shrink-0">
+      <nav aria-label={t.nav.primaryNavLabel} class="hidden lg:flex items-center gap-1">
         {
           navLinks.map((link) => {
             const active = isActive(link.href, currentPath);
@@ -44,7 +60,7 @@ function isActive(href: string, current: string): boolean {
                 href={link.href}
                 aria-current={active ? 'page' : undefined}
                 class:list={[
-                  'px-3 py-1.5 rounded-full text-sm transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-link',
+                  'px-3 py-1.5 rounded-full text-sm whitespace-nowrap transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-link',
                   active
                     ? 'bg-hairline-soft text-ink font-medium'
                     : 'text-body hover:text-ink hover:bg-hairline-soft/70',
@@ -58,18 +74,40 @@ function isActive(href: string, current: string): boolean {
       </nav>
 
       <a
-        href="/contact"
-        class="hidden md:inline-flex h-8 items-center justify-center rounded-[6px] border border-hairline bg-canvas-elevated px-3 text-sm font-medium text-ink hover:border-faint hover:bg-hairline-soft focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-link btn-press"
+        href={contactHref}
+        class="hidden lg:inline-flex h-8 items-center justify-center rounded-[6px] border border-hairline bg-canvas-elevated px-3 text-sm font-medium text-ink whitespace-nowrap hover:border-faint hover:bg-hairline-soft focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-link btn-press"
       >
-        Contact
+        {t.nav.contact}
       </a>
+
+      <div class="relative">
+        <select
+          id="lang-switcher"
+          aria-label={t.nav.languageLabel}
+          class="h-9 lg:h-8 max-w-[98px] sm:max-w-none rounded-[6px] border border-hairline bg-canvas-elevated px-2 text-xs sm:text-sm font-medium text-ink hover:border-faint focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-link cursor-pointer"
+        >
+          {
+            SUPPORTED_LANGS.map((code) => (
+              <option
+                value={code}
+                selected={code === lang}
+                data-url={localizedPath(code, routeSlug)}
+              >
+                {LANG_META[code].nativeName}
+              </option>
+            ))
+          }
+        </select>
+      </div>
 
       <button
         id="theme-toggle-btn"
         type="button"
-        aria-label="Toggle color theme"
+        aria-label={t.nav.toggleTheme}
         aria-pressed="false"
-        class="btn-press inline-flex h-9 w-9 md:h-8 md:w-8 items-center justify-center rounded-[6px] border border-hairline bg-canvas-elevated text-ink hover:border-faint hover:bg-hairline-soft focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-link cursor-pointer"
+        data-light-label={t.nav.switchToLight}
+        data-dark-label={t.nav.switchToDark}
+        class="btn-press inline-flex h-9 w-9 lg:h-8 lg:w-8 items-center justify-center rounded-[6px] border border-hairline bg-canvas-elevated text-ink hover:border-faint hover:bg-hairline-soft focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-link cursor-pointer"
       >
         <svg
           id="theme-icon-sun"
@@ -108,8 +146,8 @@ function isActive(href: string, current: string): boolean {
         type="button"
         aria-expanded="false"
         aria-controls="mobile-menu"
-        aria-label="Toggle navigation menu"
-        class="md:hidden inline-flex h-9 w-9 items-center justify-center rounded-[6px] border border-hairline bg-canvas-elevated text-ink hover:border-faint hover:bg-hairline-soft focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-link btn-press cursor-pointer"
+        aria-label={t.nav.toggleMenu}
+        class="lg:hidden inline-flex h-9 w-9 items-center justify-center rounded-[6px] border border-hairline bg-canvas-elevated text-ink hover:border-faint hover:bg-hairline-soft focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-link btn-press cursor-pointer"
       >
         <svg
           id="mobile-menu-icon-open"
@@ -139,12 +177,12 @@ function isActive(href: string, current: string): boolean {
 
   <nav
     id="mobile-menu"
-    aria-label="Mobile navigation"
-    class="hidden md:hidden border-t border-b border-hairline bg-canvas-elevated px-4 py-3"
+    aria-label={t.nav.mobileNavLabel}
+    class="hidden lg:hidden border-t border-b border-hairline bg-canvas-elevated px-4 py-3"
   >
     <ul class="flex flex-col gap-1">
       {
-        [...navLinks, { href: '/contact', label: 'Contact' }].map((link) => {
+        [...navLinks, { href: contactHref, label: t.nav.contact }].map((link) => {
           const active = isActive(link.href, currentPath);
           return (
             <li>
@@ -167,6 +205,15 @@ function isActive(href: string, current: string): boolean {
 </header>
 
 <script>
+  const langSwitcher = document.getElementById('lang-switcher') as HTMLSelectElement | null;
+  langSwitcher?.addEventListener('change', () => {
+    const selected = langSwitcher.options[langSwitcher.selectedIndex];
+    const targetUrl = selected?.dataset.url;
+    if (targetUrl) {
+      window.location.href = `${targetUrl}${window.location.search}${window.location.hash}`;
+    }
+  });
+
   const themeBtn = document.getElementById('theme-toggle-btn');
   const sunIcon = document.getElementById('theme-icon-sun');
   const moonIcon = document.getElementById('theme-icon-moon');
@@ -174,7 +221,9 @@ function isActive(href: string, current: string): boolean {
   function syncThemeUI(isDark: boolean) {
     if (!themeBtn || !sunIcon || !moonIcon) return;
     themeBtn.setAttribute('aria-pressed', String(isDark));
-    themeBtn.setAttribute('aria-label', isDark ? 'Switch to light mode' : 'Switch to dark mode');
+    const lightLabel = themeBtn.getAttribute('data-light-label') || 'Switch to light mode';
+    const darkLabel = themeBtn.getAttribute('data-dark-label') || 'Switch to dark mode';
+    themeBtn.setAttribute('aria-label', isDark ? lightLabel : darkLabel);
     sunIcon.classList.toggle('hidden', !isDark);
     moonIcon.classList.toggle('hidden', isDark);
     const meta = document.querySelector('meta[name="theme-color"]');
